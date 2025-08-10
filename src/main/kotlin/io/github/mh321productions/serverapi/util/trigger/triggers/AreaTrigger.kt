@@ -8,8 +8,14 @@ import org.bukkit.event.EventHandler
 import org.bukkit.event.player.PlayerMoveEvent
 import org.bukkit.plugin.Plugin
 
+/**
+ * Triggers which fire when a player is inside a given area
+ */
 object AreaTrigger {
 
+    /**
+     * This trigger only fires once when a player **enters** the area and can only fire again when a player leaves the area and re-enters.
+     */
     class Toggle(val world: World, val area: Area, override val hint: String, plugin: Plugin) : AbstractTrigger(plugin) {
 
         private val playersInArea = mutableSetOf<Player>()
@@ -31,6 +37,9 @@ object AreaTrigger {
 
     }
 
+    /**
+     * This trigger always fires whenever a player enterrsmoves inside the area
+     */
     class Always(val world: World, val area: Area, override val hint: String, plugin: Plugin) : AbstractTrigger(plugin) {
         @EventHandler
         fun onPlayerMove(event: PlayerMoveEvent) {
