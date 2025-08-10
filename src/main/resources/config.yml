@@ -3,3 +3,5 @@ modules:
   friend:
     maxFriends: 15
     friendsPerPage: 5
+  party:
+    maxMembers: 5

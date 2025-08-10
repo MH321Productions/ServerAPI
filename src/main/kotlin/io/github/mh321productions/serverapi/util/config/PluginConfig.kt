@@ -2,13 +2,11 @@ package io.github.mh321productions.serverapi.util.config
 
 import org.bukkit.configuration.file.FileConfiguration
 
-abstract class ConfigRegistry(config: FileConfiguration)
+class PluginConfig(config: FileConfiguration) {
 
-class PluginConfig(config: FileConfiguration) : ConfigRegistry(config) {
+    class Modules(config: FileConfiguration) {
 
-    class Modules(config: FileConfiguration) : ConfigRegistry(config) {
-
-        class Friend(config: FileConfiguration) : ConfigRegistry(config) {
+        class Friend(config: FileConfiguration) {
 
             @JvmField
             val maxFriends = config.getInt("modules.friend.maxFriends")
@@ -17,8 +15,17 @@ class PluginConfig(config: FileConfiguration) : ConfigRegistry(config) {
 
         }
 
+        class Party(config: FileConfiguration) {
+
+            @JvmField
+            val maxMembers = config.getInt("modules.party.maxMembers")
+        }
+
         @JvmField
         val friend = Friend(config)
+
+        @JvmField
+        val party = Party(config)
     }
 
     @JvmField
