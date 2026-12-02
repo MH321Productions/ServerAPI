@@ -126,6 +126,7 @@ class EntityMorphNPC(target: Player, type: EntityType, val listInTablist: Boolea
             HEAD -> EquipmentSlot.HEAD
             LEGS -> EquipmentSlot.LEGS
             CHEST -> EquipmentSlot.CHEST
+            else -> EquipmentSlot.OFF_HAND
         }
     }
 }

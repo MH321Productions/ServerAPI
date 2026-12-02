@@ -9,13 +9,13 @@ import io.github.mh321productions.serverapi.module.friend.FriendModule
 import io.github.mh321productions.serverapi.module.log.LogModule
 import io.github.mh321productions.serverapi.module.nick.NickModule
 import io.github.mh321productions.serverapi.module.npc.NPCModule
+import io.github.mh321productions.serverapi.module.party.PartyModule
 import io.github.mh321productions.serverapi.module.realtime.RealtimeModule
 import io.github.mh321productions.serverapi.module.report.ReportModule
 import io.github.mh321productions.serverapi.util.collection.CounterSet
 import io.github.mh321productions.serverapi.util.permission.PermissionHandler
 import org.bukkit.entity.Player
 import org.bukkit.plugin.ServicePriority
-import java.util.*
 
 /**
  * Intern: Die Implementierung der [ServerAPI]
@@ -45,6 +45,7 @@ class APIImplementation(private val plugin: Main) : ServerAPI {
         addModule(NPCModule(plugin, this))
         nickModule = addModule(NickModule(plugin, this))
         addModule(FriendModule(plugin, this))
+        addModule(PartyModule(plugin, this))
     }
 
     private fun <T: Module> addModule(module: T): T {

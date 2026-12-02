@@ -4,6 +4,7 @@ import io.github.mh321productions.serverapi.Main
 import io.github.mh321productions.serverapi.api.SubPlugin.PlayerFilter
 import io.github.mh321productions.serverapi.module.config.ConfigInfo
 import io.github.mh321productions.serverapi.module.config.server.ServerConfig
+import io.github.mh321productions.serverapi.util.trigger.Trigger
 import org.bukkit.World
 import org.bukkit.entity.Player
 
@@ -28,6 +29,7 @@ class ServerSubPlugin(plugin: Main) : SubPlugin {
     override val dataFolder = plugin.dataFolder
     override val logger = plugin.logger
     override val configInfo = ConfigInfo("server", ServerConfig::class.java, null)
+    override val startTriggers = listOf<Trigger>()
 
     override fun isPlayerInGame(player: Player) = true
     override fun getWorldName(world: World) = world.name

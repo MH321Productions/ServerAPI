@@ -4,10 +4,10 @@ import org.bukkit.event.Cancellable
 
 interface KotlinCancellable : Cancellable {
 
-    var isCancelled: Boolean
+    var ktCancelled: Boolean
 
-    override fun isCancelled() = isCancelled
+    override fun isCancelled() = ktCancelled
     override fun setCancelled(cancel: Boolean) {
-        isCancelled = cancel
+        ktCancelled = cancel
     }
 }

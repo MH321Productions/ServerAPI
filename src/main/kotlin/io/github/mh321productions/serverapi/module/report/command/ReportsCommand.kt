@@ -146,7 +146,10 @@ class ReportsSanctionCommand(main: Main, api: APIImplementation, module: ReportM
         }
 
         if (entry == null) MessageFormatter.sendSimpleMessage(sender, noReport)
-        else MessageFormatter.sendSimpleMessage(sender, reportSanctioned)
+        else {
+            MessageFormatter.sendSimpleMessage(sender, reportSanctioned)
+            module.sanctionEntry(entry)
+        }
 
         return true
     }
@@ -170,7 +173,10 @@ class ReportsFreeCommand(main: Main, api: APIImplementation, module: ReportModul
         }
 
         if (entry == null) MessageFormatter.sendSimpleMessage(sender, noReport)
-        else MessageFormatter.sendSimpleMessage(sender, reportDeleted)
+        else {
+            MessageFormatter.sendSimpleMessage(sender, reportDeleted)
+            module.freeEntry(entry)
+        }
 
         return true
     }

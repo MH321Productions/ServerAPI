@@ -2,6 +2,8 @@ package io.github.mh321productions.serverapi.api
 
 import io.github.mh321productions.serverapi.module.config.ConfigInfo
 import io.github.mh321productions.serverapi.module.report.ReportModule
+import io.github.mh321productions.serverapi.util.trigger.Trigger
+import io.github.mh321productions.serverapi.module.party.PartyModule
 import org.bukkit.World
 import org.bukkit.entity.Player
 import org.bukkit.plugin.Plugin
@@ -61,6 +63,13 @@ interface SubPlugin {
      * @see ServerSubPlugin
      */
     val configInfo: ConfigInfo
+
+    /**
+     * Eine Liste von Triggern, die vom [PartyModule] benutzt werden sollen, um das Joinen für Partys zu ermöglichen (kann leer sein)
+     * @see PartyModule
+     * @see Trigger
+     */
+    val startTriggers: List<Trigger>
 
     /**
      * Gibt zurück, ob ein Spieler unter Kontrolle des Plugins ist (a.k.a. im Spiel/in der Wartelobby etc.). <br></br>

@@ -19,6 +19,9 @@ class PluginConfig(config: FileConfiguration) {
 
             @JvmField
             val maxMembers = config.getInt("modules.party.maxMembers")
+
+            @JvmField
+            val inviteTimeoutSeconds = config.getInt("modules.party.inviteTimeoutSeconds")
         }
 
         @JvmField

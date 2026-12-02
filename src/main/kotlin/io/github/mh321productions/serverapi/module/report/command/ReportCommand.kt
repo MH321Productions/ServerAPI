@@ -37,7 +37,7 @@ class ReportCommand(plugin: Main, api: APIImplementation, private val module: Re
         if (sub1 !== sub2 || player.world !== target.world) {
             sendMessage(player, noReportPlayer)
             return true
-        } else if (type == null || type.plugin !== sub1) {
+        } else if (type == null || (type.plugin !== sub1 && !type.isStandard)) {
             sendMessage(player, noReportType)
             return true
         }

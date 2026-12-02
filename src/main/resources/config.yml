@@ -5,3 +5,4 @@ modules:
     friendsPerPage: 5
   party:
     maxMembers: 5
+    inviteTimeoutSeconds: 30

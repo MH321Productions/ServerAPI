@@ -27,6 +27,9 @@ class ReportType {
     val isValid: Boolean
         get() = plugin != null || name.isNotEmpty()
 
+    val isStandard: Boolean
+        get() = standardReasons.contains(this)
+
     /**
      * Erstellt einen Reportgrund
      * @param plugin Das Plugin, das die Kategorie erstellt

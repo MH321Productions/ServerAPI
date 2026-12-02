@@ -6,6 +6,7 @@ import io.github.mh321productions.serverapi.module.friend.FriendModule
 import io.github.mh321productions.serverapi.module.log.LogModule
 import io.github.mh321productions.serverapi.module.nick.NickModule
 import io.github.mh321productions.serverapi.module.npc.NPCModule
+import io.github.mh321productions.serverapi.module.party.PartyModule
 import io.github.mh321productions.serverapi.module.realtime.RealtimeModule
 import io.github.mh321productions.serverapi.module.report.ReportModule
 
@@ -70,10 +71,16 @@ class ModuleType<T: Module> private constructor(val name: String, val folder: St
         val Friend = ModuleType<FriendModule>("Friend")
 
         /**
+         * Mit dem Party-Modul werden temporäre Spielergruppen organisiert
+         */
+        @JvmField
+        val Party = ModuleType<PartyModule>("Party")
+
+        /**
          * Alle Modularten in einem Array
          */
         @JvmField
-        val values = arrayOf(Logging, Report, Chat, Config, Realtime, NPC, Nick, Friend)
+        val values = arrayOf(Logging, Report, Chat, Config, Realtime, NPC, Nick, Friend, Party)
     }
 
 }
