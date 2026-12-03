@@ -105,10 +105,10 @@ class APIImplementation(private val plugin: Main) : ServerAPI {
         get() = plugin.perms
 
     override fun isPlayerNicked(player: Player): Boolean {
-        return nickModule.isPlayerNicked(player) ?: false
+        return nickModule.isPlayerNicked(player)
     }
 
     override fun getNickname(player: Player): String {
-        return nickModule.getNickname(player) ?: player.name
+        return nickModule.getNickname(player)
     }
 }

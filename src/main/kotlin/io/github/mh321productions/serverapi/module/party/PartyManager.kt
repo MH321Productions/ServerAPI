@@ -79,7 +79,7 @@ class PartyManager(private val module: PartyModule, private val main: Main) : Li
         val party = getParty(leader) ?: return false
         if (!party.isLeader(leader)) return false
 
-        party.setLeader(playerToPromote)
+        party.leader = playerToPromote
 
         return true
     }

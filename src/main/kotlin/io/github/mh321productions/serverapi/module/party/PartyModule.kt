@@ -24,8 +24,7 @@ class PartyModule(main: Main, api: APIImplementation) : Module(ModuleType.Party,
     private val manager = PartyManager(this, main)
     internal val triggers: Set<Trigger>
         get() = loadedSubPlugins
-            .map { it.key.startTriggers }
-            .flatten()
+            .flatMap { it.key.startTriggers }
             .toSet()
 
     override fun initIntern() = true
