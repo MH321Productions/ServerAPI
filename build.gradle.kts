@@ -1,30 +1,45 @@
 plugins {
     kotlin("jvm") version "2.4.21"
-    id("com.gradleup.shadow") version "9.6.1"
+    alias(libs.plugins.shadow)
+
+    alias(libs.plugins.dokka)
+    alias(libs.plugins.dokka.javadoc)
+
     `maven-publish`
+    signing
 }
 
 group = "io.github.MH321Productions"
 version = "0.1.0"
 
+kotlin {
+    jvmToolchain(25)
+}
+
+dokka {
+    dokkaPublications.html {
+        moduleName = "PixelGames ServerAPI"
+        includes.from("README.md")
+    }
+}
+
 repositories {
     mavenCentral()
 
-    maven("https://hub.spigotmc.org/nexus/content/repositories/snapshots/") //Spigot Repo
-    maven("https://jitpack.io") //Vault Repo
-    maven("https://repo.dmulloy2.net/repository/public/") //ProtocolLib
+    maven("https://repo.papermc.io/repository/maven-public/") //Paper Repo
+    maven("https://repo.codemc.io/repository/creatorfromhell") //Vault Unlocked Repo
 }
 
 dependencies {
     testImplementation(kotlin("test"))
     testImplementation("com.google.code.gson:gson:2.10")
 
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0")
+    implementation(libs.kotlinx.coroutines)
 
-    compileOnly("org.spigotmc:spigot-api:1.19.3-R0.1-SNAPSHOT")
-    compileOnly("com.github.MilkBowl:VaultAPI:1.7")
-    compileOnly("net.luckperms:api:5.4")
-    compileOnly("com.comphenix.protocol:ProtocolLib:5.3.0")
+    compileOnly(libs.api.paper)
+    compileOnly(libs.api.vault)
+    compileOnly(libs.api.luckperms)
+    compileOnly(libs.api.protocollib)
 }
 
 tasks {
@@ -43,10 +58,18 @@ tasks {
     shadowJar {
         duplicatesStrategy = DuplicatesStrategy.INCLUDE
     }
-}
 
-kotlin {
-    jvmToolchain(17)
+    register<Jar>("dokkaHtmlJar") {
+        description = "A HTML Documentation JAR containing Dokka HTML"
+        from(dokkaGeneratePublicationHtml.flatMap { it.outputDirectory })
+        archiveClassifier.set("html-doc")
+    }
+
+    register<Jar>("dokkaJavadocJar") {
+        description = "A Javadoc JAR containing Dokka Javadoc"
+        from(dokkaGeneratePublicationJavadoc.flatMap { it.outputDirectory })
+        archiveClassifier.set("javadoc")
+    }
 }
 
 publishing {
@@ -57,6 +80,19 @@ publishing {
             version = project.version.toString()
 
             from(components["kotlin"])
+
+            pom {
+                name = "PixelGames Server API"
+                description = "The server API plugin of the PixelGames Server"
+                url = "https://github.com/MH321Productions/ServerAPI"
+
+                licenses {
+                    license {
+                        name = "GNU Affero General Public License, Version 3"
+                        url = "https://www.gnu.org/licenses/agpl-3.0.en.html"
+                    }
+                }
+            }
         }
     }
 }

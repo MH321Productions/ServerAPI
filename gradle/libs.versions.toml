@@ -1,0 +1,15 @@
+[plugins]
+dokka = {id = "org.jetbrains.dokka", version.ref = "dokka"}
+dokka-javadoc = {id = "org.jetbrains.dokka-javadoc", version.ref = "dokka"}
+shadow = {id = "com.gradleup.shadow", version = "9.6.1"}
+
+[libraries]
+api-vault = { module = "net.milkbowl.vault:VaultUnlockedAPI", version = "2.20" }
+api-luckperms = { module = "net.luckperms:api", version = "5.5" }
+api-protocollib = { module = "net.dmulloy2:ProtocolLib", version = "5.4.0" }
+api-paper = { module = "io.papermc.paper:paper-api", version = "26.3.build.+" }
+
+kotlinx-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version = "1.11.0" }
+
+[versions]
+dokka = "2.3.0"
