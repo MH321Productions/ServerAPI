@@ -1,9 +1,11 @@
+import java.time.LocalDate
+
 plugins {
     kotlin("jvm") version "2.4.21"
     alias(libs.plugins.shadow)
 
     alias(libs.plugins.dokka)
-    alias(libs.plugins.dokka.javadoc)
+    //alias(libs.plugins.dokka.javadoc)
 
     `maven-publish`
     signing
@@ -14,12 +16,42 @@ version = "0.1.0"
 
 kotlin {
     jvmToolchain(25)
+    target {
+        withSourcesJar(true)
+    }
 }
 
 dokka {
+    dokkaSourceSets.main {
+        includes.from(
+            fileTree("docs") {
+                include("**/*.md")
+            }
+        )
+        suppressAnnotatedWith.set(listOf("io.github.mh321productions.serverapi.util.annotations.DoNotDocument"))
+
+        sourceLink {
+            localDirectory.set(file("src/main/kotlin"))
+            remoteUrl("https://github.com/MH321Productions/ServerAPI/blob/main/src/main/kotlin")
+            remoteLineSuffix.set("#L")
+        }
+
+        externalDocumentationLinks.register("Paper-Api") {
+            val rawVersion = libs.versions.paper.get()
+            val versionRegex = """(\d+\.\d+)\.build""".toRegex()
+            val version = versionRegex.find(rawVersion)!!.groupValues[1]
+
+            url("https://jd.papermc.io/paper/$version/")
+            packageListUrl("https://jd.papermc.io/paper/$version/element-list")
+        }
+    }
+
     dokkaPublications.html {
         moduleName = "PixelGames ServerAPI"
-        includes.from("README.md")
+    }
+
+    pluginsConfiguration.html {
+        footerMessage.set("© ${getCopyrightYears()} 321Productions")
     }
 }
 
@@ -62,14 +94,14 @@ tasks {
     register<Jar>("dokkaHtmlJar") {
         description = "A HTML Documentation JAR containing Dokka HTML"
         from(dokkaGeneratePublicationHtml.flatMap { it.outputDirectory })
-        archiveClassifier.set("html-doc")
-    }
-
-    register<Jar>("dokkaJavadocJar") {
-        description = "A Javadoc JAR containing Dokka Javadoc"
-        from(dokkaGeneratePublicationJavadoc.flatMap { it.outputDirectory })
         archiveClassifier.set("javadoc")
     }
+
+//    register<Jar>("dokkaJavadocJar") {
+//        description = "A Javadoc JAR containing Dokka Javadoc"
+//        from(dokkaGeneratePublicationJavadoc.flatMap { it.outputDirectory })
+//        archiveClassifier.set("javadoc")
+//    }
 }
 
 publishing {
@@ -81,10 +113,14 @@ publishing {
 
             from(components["kotlin"])
 
+            artifact(tasks.named("dokkaHtmlJar"))
+            artifact(tasks.named("kotlinSourcesJar"))
+
             pom {
                 name = "PixelGames Server API"
                 description = "The server API plugin of the PixelGames Server"
                 url = "https://github.com/MH321Productions/ServerAPI"
+                inceptionYear = "2023"
 
                 licenses {
                     license {
@@ -92,7 +128,18 @@ publishing {
                         url = "https://www.gnu.org/licenses/agpl-3.0.en.html"
                     }
                 }
+
+                scm {
+                    connection = "scm:git:git://github.com/MH321Productions/ServerAPI.git"
+                    url = "https://github.com/MH321Productions/ServerAPI"
+                }
             }
         }
     }
+}
+
+fun getCopyrightYears(): String {
+    val beginYear = 2023
+    val currentYear = LocalDate.now().year
+    return if (currentYear == beginYear) currentYear.toString() else "$beginYear - $currentYear"
 }
