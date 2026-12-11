@@ -3,8 +3,10 @@ package io.github.mh321productions.serverapi.util.io
 import io.github.mh321productions.serverapi.Main
 import io.github.mh321productions.serverapi.api.SubPlugin
 import io.github.mh321productions.serverapi.module.ModuleType
+import io.github.mh321productions.serverapi.util.annotations.DoNotDocument
 import java.io.File
 
+@DoNotDocument
 class PixelFilesystem(private val plugin: Main) {
     val dataFolder: File
     val baseFolder: File

@@ -12,6 +12,7 @@ import io.github.mh321productions.serverapi.module.npc.NPCModule
 import io.github.mh321productions.serverapi.module.party.PartyModule
 import io.github.mh321productions.serverapi.module.realtime.RealtimeModule
 import io.github.mh321productions.serverapi.module.report.ReportModule
+import io.github.mh321productions.serverapi.util.annotations.DoNotDocument
 import io.github.mh321productions.serverapi.util.collection.CounterSet
 import io.github.mh321productions.serverapi.util.permission.PermissionHandler
 import org.bukkit.entity.Player
@@ -21,6 +22,7 @@ import org.bukkit.plugin.ServicePriority
  * Intern: Die Implementierung der [ServerAPI]
  * @author 321Productions
  */
+@DoNotDocument
 class APIImplementation(private val plugin: Main) : ServerAPI {
 
     override val loadedModules = mutableListOf<Module>()

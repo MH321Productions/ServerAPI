@@ -3,11 +3,13 @@ package io.github.mh321productions.serverapi.api
 import io.github.mh321productions.serverapi.module.Module
 import io.github.mh321productions.serverapi.module.ModuleType
 import io.github.mh321productions.serverapi.util.permission.PermissionHandler
+import io.github.mh321productions.serverapi.module.nick.NickModule
 import org.bukkit.entity.Player
 
 /**
- * Das Hauptinterface der Plugin-API. <br></br>
- * Von hier aus können sich die Sub-Plugins in die verschiedenen Module registrieren, <br></br>
+ * Das Hauptinterface der Plugin-API.
+ *
+ * Von hier aus können sich die Sub-Plugins in die verschiedenen Module registrieren,
  * um mit der API zu kommunizieren und zu arbeiten.
  *
  * @author 321Productions
@@ -30,7 +32,7 @@ interface ServerAPI {
      * Gibt ein geladenes Modul zurück, wenn es geladen ist. <br></br>
      * Hier empfiehlt sich, [ServerAPI.isModuleLoaded] <br></br>
      * zu nutzen, um einer [NullPointerException] vorzubeugen.
-     * @param <T> Die Modulklasse
+     * @param T Die Modulklasse
      * @param type Der Typ des gewünschten Moduls
      * @return Das geladene Modul, sonst null
      */
@@ -44,14 +46,14 @@ interface ServerAPI {
 
     /**
      * Returns whether a player is nicked
-     * @apiNote This method forwards to [NickModule.isPlayerNicked]
+     * @see NickModule.isPlayerNicked
      */
     fun isPlayerNicked(player: Player): Boolean
 
     /**
      * Returns the players nickname or its normal name when not nicked.
-     * This method should be used for name callouts in messages etc
-     * @apiNote This method forwards to [NickModule.getNickname]
+     * This method should be used for name callouts in messages etc.
+     * @see NickModule.getNickname
      */
     fun getNickname(player: Player): String
 }

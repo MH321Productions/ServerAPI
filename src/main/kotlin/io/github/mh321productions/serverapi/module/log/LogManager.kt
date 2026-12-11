@@ -9,10 +9,13 @@ import java.util.logging.Level
 import java.util.logging.Logger
 
 /**
- * Eine Wrapper-Klasse für das [Logging-Modul][LogModule]
+ * This class adds/removes the [PixelLogHandler] to the logger of the [SubPlugin]
+ *
+ * @param plugin The internal main class
+ * @param sub The [SubPlugin] to register
  * @author 321Productions
  */
-class LogWrapper(plugin: Main, val sub: SubPlugin) {
+class LogManager(plugin: Main, val sub: SubPlugin) {
 
     val log: Logger = sub.logger
     val handler: PixelLogHandler

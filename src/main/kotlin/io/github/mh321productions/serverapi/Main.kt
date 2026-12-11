@@ -5,6 +5,7 @@ import com.comphenix.protocol.ProtocolManager
 import io.github.mh321productions.serverapi.api.APIImplementation
 import io.github.mh321productions.serverapi.api.ServerSubPlugin
 import io.github.mh321productions.serverapi.command.PixelExecutor
+import io.github.mh321productions.serverapi.util.annotations.DoNotDocument
 import io.github.mh321productions.serverapi.util.config.PluginConfig
 import io.github.mh321productions.serverapi.util.io.PixelFilesystem
 import io.github.mh321productions.serverapi.util.logging.PixelLogManager
@@ -13,6 +14,7 @@ import io.github.mh321productions.serverapi.util.testing.NodeTest
 import io.github.mh321productions.serverapi.util.testing.ResourcePackTest
 import org.bukkit.plugin.java.JavaPlugin
 
+@DoNotDocument
 class Main : JavaPlugin() {
 	lateinit var filesystem: PixelFilesystem
     private lateinit var logManager: PixelLogManager

@@ -1,7 +1,9 @@
 package io.github.mh321productions.serverapi.util.config
 
+import io.github.mh321productions.serverapi.util.annotations.DoNotDocument
 import org.bukkit.configuration.file.FileConfiguration
 
+@DoNotDocument
 class PluginConfig(config: FileConfiguration) {
 
     class Modules(config: FileConfiguration) {

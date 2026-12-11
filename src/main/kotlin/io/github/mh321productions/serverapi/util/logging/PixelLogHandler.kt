@@ -1,11 +1,13 @@
 package io.github.mh321productions.serverapi.util.logging
 
+import io.github.mh321productions.serverapi.util.annotations.DoNotDocument
 import io.github.mh321productions.serverapi.util.formatting.StringFormatter.formatDateTime
 import java.io.*
 import java.nio.charset.StandardCharsets
 import java.util.logging.Handler
 import java.util.logging.LogRecord
 
+@DoNotDocument
 class PixelLogHandler(logFile: File) : Handler() {
 
     companion object {

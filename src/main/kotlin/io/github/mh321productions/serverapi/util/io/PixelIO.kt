@@ -4,7 +4,7 @@ import java.io.*
 import java.nio.charset.StandardCharsets
 
 /**
- * Eine Utility-Klasse, die Einige IO-Operationen zur Verfügung stellt
+ * Eine Utility-Klasse, die einige IO-Operationen zur Verfügung stellt
  * @author 321Productions
  */
 object PixelIO {

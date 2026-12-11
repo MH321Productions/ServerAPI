@@ -4,6 +4,7 @@ import io.github.mh321productions.serverapi.Main
 import io.github.mh321productions.serverapi.api.SubPlugin.PlayerFilter
 import io.github.mh321productions.serverapi.module.config.ConfigInfo
 import io.github.mh321productions.serverapi.module.config.server.ServerConfig
+import io.github.mh321productions.serverapi.util.annotations.DoNotDocument
 import io.github.mh321productions.serverapi.util.trigger.Trigger
 import org.bukkit.World
 import org.bukkit.entity.Player
@@ -14,6 +15,7 @@ import org.bukkit.entity.Player
  * um z.B. Reportgründe zu spezifizieren)
  * @author 321Productions
  */
+@DoNotDocument
 class ServerSubPlugin(plugin: Main) : SubPlugin {
 
     companion object {

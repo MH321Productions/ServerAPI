@@ -84,7 +84,7 @@ abstract class Module protected constructor(
     /**
      * Entlädt das Modul in folgender Reihenfolge:
      *  1. Alle registrierten Sub-Plugins werden benachrichtigt, <br></br>
-     * dass das Modul entladen wird (siehe [ModuleStopFunction])
+     * dass das Modul entladen wird (siehe die Stoppfunktion `func` in [addIntern])
      *  2. Die interne [Module.stopIntern] Stoppfunktion wird aufgerufen, <br></br>
      * um das Modul artgerecht zu entladen
      *  3. Alle geladenen Sub-Plugins werden entfernt (erst hier, <br></br>

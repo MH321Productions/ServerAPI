@@ -6,6 +6,11 @@ import java.time.DateTimeException
 import java.time.ZoneId
 import java.time.ZonedDateTime
 
+/**
+ * A util class containing decoding methods for datetime and location
+ *
+ * @author 321Productions
+ */
 object StringReader {
     /**
      * Dekodiert einen Zeit-String in ein Zeitobjekt

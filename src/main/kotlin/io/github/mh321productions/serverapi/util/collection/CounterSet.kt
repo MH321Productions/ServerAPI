@@ -1,12 +1,12 @@
 package io.github.mh321productions.serverapi.util.collection
 
 /**
- * Interne Klasse: Wrapper für Set, die zählt, wie oft ein Objekt hinzugefügt wurde
+ * An implementation of a set that counts, how often an object is added
  *
  * @author 321Productions
  *
- * @param <E> Die Art von Objekt
-</E> */
+ * @param E The object type
+ */
 class CounterSet<E> : MutableSet<E> {
 
     private val entries = HashMap<E, Int?>()

@@ -7,6 +7,7 @@ import io.github.mh321productions.serverapi.module.Module
 import io.github.mh321productions.serverapi.module.ModuleType
 import io.github.mh321productions.serverapi.module.chat.command.ChatCommand
 import io.github.mh321productions.serverapi.module.chat.command.MsgCommand
+import io.github.mh321productions.serverapi.module.chat.standardchats.AbstractChat
 import org.bukkit.entity.Player
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener

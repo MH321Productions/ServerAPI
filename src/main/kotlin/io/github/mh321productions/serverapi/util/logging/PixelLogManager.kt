@@ -2,10 +2,12 @@ package io.github.mh321productions.serverapi.util.logging
 
 import io.github.mh321productions.serverapi.Main
 import io.github.mh321productions.serverapi.module.ModuleType
+import io.github.mh321productions.serverapi.util.annotations.DoNotDocument
 import java.io.File
 import java.io.IOException
 import java.util.logging.Level
 
+@DoNotDocument
 class PixelLogManager(plugin: Main) {
 
     private var logHandler: PixelLogHandler? = null

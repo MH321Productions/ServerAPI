@@ -6,20 +6,17 @@ import io.github.mh321productions.serverapi.command.APISubCommand
 import io.github.mh321productions.serverapi.module.friend.FriendModule
 import io.github.mh321productions.serverapi.util.formatting.StringFormatter
 import io.github.mh321productions.serverapi.util.functional.coroutineFuture
-import io.github.mh321productions.serverapi.util.functional.whenCompleteServerSync
+import io.github.mh321productions.serverapi.util.functional.runServerTaskWhenComplete
 import io.github.mh321productions.serverapi.util.message.Message
 import io.github.mh321productions.serverapi.util.message.MessageBuilder
 import io.github.mh321productions.serverapi.util.message.MessageFormatter
 import io.github.mh321productions.serverapi.util.message.MessagePrefix
 import kotlinx.coroutines.*
-import kotlinx.coroutines.future.asCompletableFuture
-import kotlinx.coroutines.future.await
 import kotlinx.coroutines.future.future
 import net.luckperms.api.model.user.User
 import net.md_5.bungee.api.chat.ClickEvent
 import net.md_5.bungee.api.chat.HoverEvent
 import net.md_5.bungee.api.chat.hover.content.Text
-import org.bukkit.Bukkit
 import org.bukkit.OfflinePlayer
 import org.bukkit.command.CommandSender
 import org.bukkit.entity.Player
@@ -314,9 +311,9 @@ class FriendListFriendsCommand(main: Main, api: APIImplementation, module: Frien
                 }
 
             msg.build()
-        }.whenCompleteServerSync({ message ->
+        }.runServerTaskWhenComplete(plugin) { message ->
             MessageFormatter.sendMessage(player, message)
-        }, plugin)
+        }
 
 
         return true
@@ -388,7 +385,9 @@ class FriendListRequestsCommand(main: Main, api: APIImplementation, module: Frie
             msg.removeLine()
 
             msg.build()
-        }.whenCompleteServerSync({ msg -> MessageFormatter.sendMessage(player, msg) }, plugin)
+        }.runServerTaskWhenComplete(plugin) { msg ->
+            MessageFormatter.sendMessage(player, msg)
+        }
 
 
 

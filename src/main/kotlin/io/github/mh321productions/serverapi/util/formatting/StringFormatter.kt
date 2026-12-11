@@ -11,6 +11,11 @@ import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.util.*
 
+/**
+ * A util class containing several formatting methods for dates and times, locations, and player names
+ *
+ * @author 321Productions
+ */
 object StringFormatter {
     private const val formatThree = "%.3f"
     private const val formatOne = "%.1f"
@@ -24,10 +29,6 @@ object StringFormatter {
     /**
      * Formatiert einen Zeitpunkt folgendermaßen: tt.mm.yyyy, hh:mm:ss
      * @param time Der Zeitpunkt
-     * @return Ein String, den man dem User ausgeben kann (z.B im Chat)
-     */
-    /**
-     * Formatiert den jetzigen Zeitpunkt folgendermaßen: tt.mm.yyyy, hh:mm:ss
      * @return Ein String, den man dem User ausgeben kann (z.B im Chat)
      */
     @JvmStatic
@@ -84,6 +85,7 @@ object StringFormatter {
      * @param time Der Zeitpunkt
      * @return Ein String, den man dem User ausgeben kann (z.B im Chat)
      */
+    @JvmStatic
     fun formatDateTime(time: LocalDateTime): String {
         return formatDateTime(ZonedDateTime.of(time, ZoneId.systemDefault()))
     }
@@ -101,10 +103,6 @@ object StringFormatter {
     /**
      * Formatiert einen Zeitpunkt folgendermaßen: tt.mm.yyyy.hh.mm.ss
      * @param time Der Zeitpunkt
-     * @return Ein String, den man intern speichern kann
-     */
-    /**
-     * Formatiert einen Zeitpunkt folgendermaßen: tt.mm.yyyy.hh.mm.ss
      * @return Ein String, den man intern speichern kann
      */
     @JvmStatic
@@ -267,7 +265,7 @@ object StringFormatter {
      */
 	@JvmStatic
 	fun formatPlayerName(player: Player, rank: Rank): String {
-        return rank.prefix + player.displayName + rank.suffix
+        return rank.prefix + player.displayName().toString() + rank.suffix
     }
 
     /**
@@ -283,7 +281,7 @@ object StringFormatter {
 
     /**
      * Formatiert einen Spielernamen mit Prefix und Suffix des gegebenen Ranges
-     * @param player Der Spieler
+     * @param user Der Spieler
      * @param rank Der zu nutzende Rang
      * @return Der formatierte String
      */

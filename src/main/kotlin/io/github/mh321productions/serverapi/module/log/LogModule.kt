@@ -13,24 +13,24 @@ import java.io.IOException
  * Logfile, welches automatisch über den internen Logger
  * ([Plugin.getLogger]) beschrieben wird. Wenn das Modul gestoppt
  * oder das Sub-Plugin entladen wird, wird das Logfile geschlossen.
- * Das Logfile ist unter `plugins/ServerAPI/logs/<Sub-Plugin Name>.txt`
+ * Das Logfile ist unter `plugins/ServerAPI/logs/<Sub-Plugin Name>.log`
  * zu finden.
  * @author 321Productions
  */
 class LogModule(plugin: Main, api: APIImplementation) : Module(ModuleType.Logging, plugin, api) {
 
-    private val logWrappers = mutableListOf<LogWrapper>()
+    private val logManagers = mutableListOf<LogManager>()
 
     override fun initIntern() = true
 
-    override fun stopIntern() = logWrappers.forEach { it.end() }
+    override fun stopIntern() = logManagers.forEach { it.end() }
 
-    private fun getWrapper(sub: SubPlugin) = logWrappers.firstOrNull { it.sub == sub }
+    private fun getWrapper(sub: SubPlugin) = logManagers.firstOrNull { it.sub == sub }
 
     override fun registerSubPlugin(sub: SubPlugin, func: () -> Unit): Boolean {
         return try {
-            val wrapper = LogWrapper(main, sub)
-            logWrappers.add(wrapper)
+            val wrapper = LogManager(main, sub)
+            logManagers.add(wrapper)
             addIntern(sub, func)
             true
         } catch (_: IOException) {
@@ -43,7 +43,7 @@ class LogModule(plugin: Main, api: APIImplementation) : Module(ModuleType.Loggin
             val wrapper = getWrapper(sub)
             if (wrapper != null) { //Sollte nicht passieren, aber sicher ist sicher
                 wrapper.end()
-                logWrappers.remove(wrapper)
+                logManagers.remove(wrapper)
                 removeIntern(sub)
             }
         }
