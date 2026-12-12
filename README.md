@@ -12,7 +12,7 @@ To use the API, You have to perform four steps:
 
 1. Import the library via Gradle
 2. Add the `ServerAPI` plugin as a dependency in the `plugin.yml` (and `paper-plugin.yml`) file
-3. Write your own implementation of the `SubPlugin` interface (see its documentation in the `api` package)
+3. Write your own implementation of the `SubPlugin` interface
 4. Obtain an instance of the `ServerAPI` interface via the `RegisteredServiceProvider`
 
 ### Gradle Import
@@ -43,6 +43,20 @@ dependencies:
       load: BEFORE
       required: false
       join-classpath: false
+```
+
+## `SubPlugin` implementation
+
+Implement Your own implementation of the [SubPlugin](https://mh321productions.github.io/ServerAPI/-pixel-games%20-server-a-p-i/io.github.mh321productions.serverapi.api/-sub-plugin/index.html) interface, either in Kotlin:
+
+```kotlin
+
+```
+
+or in Java:
+
+```java
+
 ```
 
 ### API Instance

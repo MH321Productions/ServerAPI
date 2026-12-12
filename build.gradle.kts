@@ -47,7 +47,7 @@ dokka {
     }
 
     dokkaPublications.html {
-        moduleName = "PixelGames ServerAPI"
+        //moduleName = "PixelGames ServerAPI"
     }
 
     pluginsConfiguration.html {

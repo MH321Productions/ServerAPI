@@ -1,4 +1,4 @@
-# Module PixelGames ServerAPI
+# Module ServerAPI
 
 This is the main documentation for the PixelGames ServerAPI plugin.
 
