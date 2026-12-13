@@ -65,3 +65,42 @@ if (apiResult == null) {
 }
 ServerAPI api = apiResult.provider;
 ```
+
+### Own config/stats classes
+
+The API uses the [GSON](https://github.com/google/gson) library to
+serialize the player config and stats. Sub plugins may also register their
+player configs and stats, so that the API handles the I/O and (de-)serialization.
+
+Implement the Serialization classes in Kotlin:
+
+```kotlin
+class TestStat {
+    var numGames: Int = 0
+}
+```
+
+or in Java:
+
+```java
+public class TestConfig {
+    public int count = 0;
+    public String customName = "Hi";
+}
+```
+
+Then create the [ConfigInfo](https://mh321productions.github.io/ServerAPI/-pixel-games%20-server-a-p-i/io.github.mh321productions.serverapi.module.config/-config-info/index.html) instance in Kotlin
+
+```kotlin
+val info = ConfigInfo("test", TestConfig::class.java, TestStat::class.java)
+```
+
+or in Java
+
+```java
+ConfigInfo info = new ConfigInfo("test", TestConfig.class, TestStat.class);
+```
+
+and pass it via the SubPlugin.
+
+For more information about the GSON serialization, see [their documentation](https://google.github.io/gson/UserGuide.html).
