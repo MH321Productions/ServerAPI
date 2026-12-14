@@ -12,7 +12,17 @@ import net.md_5.bungee.api.chat.hover.content.Content
  * Zustandsautomat: Die Events (Click/Hover) werden dem zuletzt hinzugefügten
  * Element zugewiesen, Präfixe der aktuellen Zeile. Darüber hinaus geben alle
  * Funktionsaufrufe das aktuelle Objekt zurück, sodass der folgende Code möglich wird:
- * <code> new MessageBuilder().addComponent("Hallo").setClickEvent(...).setHoverEvent(...).addComponent("Welt").addPrefix(...).build(); </code>
+ *
+ * ```kotlin
+ *    MessageBuilder()
+ *       .addComponent("Hallo")
+ *       .setClickEvent(...)
+ *       .setHoverEvent(...)
+ *       .addComponent("Welt")
+ *       .addPrefix(...)
+ *       .build()
+ * ```
+ *
  * Letztendlich lässt sich mit [MessageBuilder.build] eine Message erstellen, die dann verschickt werden kann.
  * @author 321Productions
  */

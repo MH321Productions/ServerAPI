@@ -30,7 +30,7 @@ abstract class PrefixChat(flags: Byte, name: String, private val prefix: List<Me
 }
 
 /**
- * Eine abstrakte Subklasse von {@link PrefixChat}, die den normalen Chat nachbaut. <br/>
+ * Eine abstrakte Subklasse von [PrefixChat], die den normalen Chat nachbaut. <br/>
  * @author 321Productions
  */
 abstract class StandardChat(flags: Byte, name: String, prefix: List<MessagePrefix>, protected val api: ServerAPI) : PrefixChat(flags, name, prefix) {
@@ -48,7 +48,7 @@ abstract class StandardChat(flags: Byte, name: String, prefix: List<MessagePrefi
 
 /**
  * Eine Chatimplementation, die einen Weltchat nachbaut. <br/>
- * Bei den Flags wird {@link Flags#removeOnWorldChange} automatisch gesetzt.
+ * Bei den Flags wird [Flags.removeOnWorldChange] automatisch gesetzt.
  * @author 321Productions
  *
  */
