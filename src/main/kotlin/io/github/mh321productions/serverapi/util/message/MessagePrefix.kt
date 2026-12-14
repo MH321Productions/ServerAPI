@@ -1,7 +1,9 @@
 package io.github.mh321productions.serverapi.util.message
 
-import net.md_5.bungee.api.chat.BaseComponent
-import net.md_5.bungee.api.chat.TextComponent
+import net.kyori.adventure.text.Component
+import net.kyori.adventure.text.ComponentLike
+import net.kyori.adventure.text.format.NamedTextColor
+import net.kyori.adventure.text.format.TextDecoration
 
 /**
  * Diese Klasse definiert ein Präfix, welches vom [MessageFormatter] <br></br>
@@ -10,62 +12,81 @@ import net.md_5.bungee.api.chat.TextComponent
  * direkt nutzen.
  * @author 321Productions
  */
-class MessagePrefix(prefix: String, format: PrefixFormat) {
-    /**
-     * Ein Enum, das die verschiedenen Präfixformate enthält
-     * @author 321Productions
-     */
-    enum class PrefixFormat {
-        Main,
-        /**
-         * Ein Nebenpräfix, das meist mit anderen Präfixen kombiniert wird: §8[&lt;Präfix&gt;§8]§r
-         */
 
-        Secondary,
+/**
+ * This class defines a reusable prefix to standardize chat and plugin messages.
+ * Each sub-plugin can create own prefixes and use those directly.
+ *
+ * It implements the [ComponentLike] interface so that it can be appended
+ *
+ * @author 321Productions
+ */
+class MessagePrefix(content: Component, format: PrefixFormat): ComponentLike {
+    
+    val prefix = when(format) {
+        PrefixFormat.Main -> content.append(mainFormat)
+        PrefixFormat.Secondary -> secondaryFormatBegin.append(content).append(secondaryFormatEnd)
+        PrefixFormat.None -> content.append(plainFormat)
+    }
+
+    override fun asComponent() = prefix
+
+    enum class PrefixFormat {
         /**
-         * Keine spezielle Formatierung
+         * A main prefix like the ones commonly sent in chats: `<prefix> §8» `
+         */
+        Main,
+
+        /**
+         * A secondary prefix, which mostly gets combined with other prefixes: `§8[<prefix>§8]`
+         */
+        Secondary,
+
+        /**
+         * No formatting
          */
         None
     }
 
-    /**
-     * Ein Hauptpräfix, das standardmäßig im Chat gesendet werden: &ltPräfix&gt §8»§r
-     */
-
     companion object {
-        private const val mainFormat = " §8»§r"
-        private const val secondaryFormat = "§8[§r%s§8]§r"
+        private val mainFormat = Component.text("» ", NamedTextColor.DARK_GRAY)
+        private val secondaryFormatBegin = Component.text("[", NamedTextColor.DARK_GRAY)
+        private val secondaryFormatEnd = Component.text("] ", NamedTextColor.DARK_GRAY)
+        private val plainFormat = Component.text("")
 
         /**
-         * Das Server-Präfix: <br></br>
-         * <span style="color: #5555FF; font-size: 30">Server</span> <span style="color: #555555; font-size: 30">» </span>...
+         * The Server-Prefix: <br></br>
+         * <span style="color: #5555FF">Server</span> <span style="color: #555555">» </span>...
          */
         @JvmField
-        val Server: MessagePrefix = MessagePrefix("§9Server", PrefixFormat.Main)
+        val Server = MessagePrefix(Component.text("Server", NamedTextColor.BLUE), PrefixFormat.Main)
 
         /**
-         * Das [+]-Präfix: <br></br>
-         * <span style="color: #555555; font-size: 30">[</span><span style="color:#55FF55; font-size: 30; font-weight:bold">+</span><span style="color: #555555; font-size: 30">]</span> ...
+         * The `[+]`-Prefix: <br></br>
+         * <span style="color: #555555">&lbrack;</span><span style="color:#55FF55; font-weight:bold">+</span><span style="color: #555555">&rbrack;</span> ...
          */
-        val Plus: MessagePrefix = MessagePrefix("§a§l+", PrefixFormat.Secondary)
+        @JvmField
+        val Plus = MessagePrefix(Component.text("+", NamedTextColor.GREEN, TextDecoration.BOLD), PrefixFormat.Secondary)
 
         /**
-         * Das [-]-Präfix: <br></br>
-         * <span style="color: #555555; font-size: 30">[</span><span style="color:#FF5555; font-size: 30; font-weight:bold">-</span><span style="color: #555555; font-size: 30">]</span> ...
+         * The `[-]`-Prefix: <br></br>
+         * <span style="color: #555555">&lbrack;</span><span style="color:#FF5555; font-weight:bold">-</span><span style="color: #555555">&rbrack;</span> ...
          */
-        val Minus: MessagePrefix = MessagePrefix("§c§l-", PrefixFormat.Secondary)
+        @JvmField
+        val Minus = MessagePrefix(Component.text("-", NamedTextColor.RED, TextDecoration.BOLD), PrefixFormat.Secondary)
 
         /**
-         * Ein leeres Präfix
+         * An empty prefix
          */
-        val Plain: MessagePrefix = MessagePrefix("", PrefixFormat.None)
+        @JvmField
+        val Plain = MessagePrefix(Component.text(""), PrefixFormat.None)
     }
 
-    val simplePrefix: String = when (format) {
+    /*val simplePrefix: String = when (format) {
         PrefixFormat.Main -> prefix + mainFormat
         PrefixFormat.Secondary -> String.format(secondaryFormat, prefix)
         else -> prefix
     }
 
-    val spigotPrefix: BaseComponent = TextComponent(simplePrefix)
+    val spigotPrefix: BaseComponent = TextComponent(simplePrefix)*/
 }
