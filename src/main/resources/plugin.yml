@@ -2,7 +2,7 @@ name: ServerAPI
 main: io.github.mh321productions.serverapi.Main
 version: ${version}
 author: 321Productions
-api-version: 1.19
+api-version: 26.3
 depend: [Vault, LuckPerms, ChatEx, XConomy, ProtocolLib]
 
 commands:
