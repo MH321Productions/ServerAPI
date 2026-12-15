@@ -1,2 +1,3 @@
-rootProject.name = "ServerAPI"
+rootProject.name = "root"
+include("app", "api")
 

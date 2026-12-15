@@ -2,16 +2,14 @@ import java.time.LocalDate
 
 plugins {
     kotlin("jvm") version "2.4.21"
-    alias(libs.plugins.shadow)
 
     alias(libs.plugins.dokka)
-    //alias(libs.plugins.dokka.javadoc)
 
     `maven-publish`
     signing
 }
 
-group = "io.github.MH321Productions"
+group = "de.321productions.pixelgames"
 version = "0.1.0"
 
 kotlin {
@@ -87,21 +85,11 @@ tasks {
         useJUnitPlatform()
     }
 
-    shadowJar {
-        duplicatesStrategy = DuplicatesStrategy.INCLUDE
-    }
-
     register<Jar>("dokkaHtmlJar") {
         description = "A HTML Documentation JAR containing Dokka HTML"
         from(dokkaGeneratePublicationHtml.flatMap { it.outputDirectory })
         archiveClassifier.set("javadoc")
     }
-
-//    register<Jar>("dokkaJavadocJar") {
-//        description = "A Javadoc JAR containing Dokka Javadoc"
-//        from(dokkaGeneratePublicationJavadoc.flatMap { it.outputDirectory })
-//        archiveClassifier.set("javadoc")
-//    }
 }
 
 publishing {
