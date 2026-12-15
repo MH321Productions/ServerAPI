@@ -8,6 +8,8 @@ import io.github.mh321productions.serverapi.module.ModuleType
 import io.github.mh321productions.serverapi.module.nick.command.NickCommand
 import io.github.mh321productions.serverapi.module.nick.command.UnnickCommand
 import io.github.mh321productions.serverapi.util.message.MessagePrefix
+import net.kyori.adventure.text.Component
+import net.kyori.adventure.text.format.NamedTextColor
 import org.bukkit.entity.Player
 
 /**
@@ -17,7 +19,7 @@ class NickModule(main: Main, api: APIImplementation) : Module(ModuleType.Nick, m
 
     companion object {
         @JvmField
-        val msgPrefix = MessagePrefix("§9NickSystem", MessagePrefix.PrefixFormat.Main)
+        val msgPrefix = MessagePrefix(Component.text("NickSystem", NamedTextColor.BLUE), MessagePrefix.PrefixFormat.Main)
     }
 
     private val nickedPlayers = mutableMapOf<Player, String>()
