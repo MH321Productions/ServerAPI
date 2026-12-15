@@ -1,6 +1,8 @@
 package io.github.mh321productions.serverapi.util.message
 
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer
 import net.md_5.bungee.api.chat.BaseComponent
+import net.md_5.bungee.api.chat.TextComponent
 import org.bukkit.command.CommandSender
 import org.bukkit.entity.Player
 
@@ -21,7 +23,7 @@ object MessageFormatter {
     @JvmStatic
     fun formatSimpleMessage(message: String, vararg prefixes: MessagePrefix): Message {
         val s = prefixes
-            .map { it.simplePrefix }
+            .map { LegacyComponentSerializer.legacySection().serialize(it.prefix) } //TODO: Remove when refactoring is finished
             .reduce { a, b -> a + b }
 
         return Message(s + message)
@@ -38,7 +40,7 @@ object MessageFormatter {
         if (prefixes.isEmpty()) return Message(message)
 
         val spigotPrefixes = prefixes
-            .map { it.spigotPrefix }
+            .map { TextComponent(LegacyComponentSerializer.legacySection().serialize(it.prefix)) } //TODO: Remove when refactoring is finished
             .toTypedArray()
 
         return Message(arrayOf(*spigotPrefixes, *message))

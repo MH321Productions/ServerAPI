@@ -8,6 +8,8 @@ import io.github.mh321productions.serverapi.module.ModuleType
 import io.github.mh321productions.serverapi.module.config.server.ServerFriendConfig
 import io.github.mh321productions.serverapi.module.friend.command.FriendCommand
 import io.github.mh321productions.serverapi.util.message.MessagePrefix
+import net.kyori.adventure.text.Component
+import net.kyori.adventure.text.format.NamedTextColor
 import org.bukkit.entity.Player
 import java.util.*
 
@@ -17,7 +19,7 @@ import java.util.*
 class FriendModule(main: Main, api: APIImplementation) : Module(ModuleType.Friend, main, api) {
 
     companion object {
-        val msgPrefix = MessagePrefix("§aFreunde", MessagePrefix.PrefixFormat.Main)
+        val msgPrefix = MessagePrefix(Component.text("Freunde", NamedTextColor.GREEN), MessagePrefix.PrefixFormat.Main)
     }
 
     private val conf = api.getModule(ModuleType.Config)

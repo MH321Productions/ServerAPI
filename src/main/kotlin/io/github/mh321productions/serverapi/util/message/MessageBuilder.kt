@@ -1,5 +1,6 @@
 package io.github.mh321productions.serverapi.util.message
 
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer
 import net.md_5.bungee.api.chat.BaseComponent
 import net.md_5.bungee.api.chat.ClickEvent
 import net.md_5.bungee.api.chat.HoverEvent
@@ -192,7 +193,7 @@ class MessageBuilder {
         val comp = mutableListOf<BaseComponent>()
         lines.forEachIndexed { index, line ->
             for (p in line.prefixes) {
-                comp.add(p.spigotPrefix)
+                comp.add(TextComponent(LegacyComponentSerializer.legacySection().serialize(p.prefix))) //TODO: Remove when refactoring is finished
                 comp.add(blankSpace)
             }
 

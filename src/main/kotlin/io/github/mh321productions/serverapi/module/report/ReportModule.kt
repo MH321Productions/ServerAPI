@@ -12,6 +12,8 @@ import io.github.mh321productions.serverapi.util.io.PixelIO.readLines
 import io.github.mh321productions.serverapi.util.io.PixelIO.writeLines
 import io.github.mh321productions.serverapi.util.message.MessagePrefix
 import io.github.mh321productions.serverapi.util.message.MessagePrefix.PrefixFormat
+import net.kyori.adventure.text.Component
+import net.kyori.adventure.text.format.NamedTextColor
 import java.io.File
 import java.io.IOException
 import java.util.*
@@ -219,6 +221,6 @@ class ReportModule(plugin: Main, api: APIImplementation) : Module(ModuleType.Rep
 
     companion object {
         @JvmField
-		val prefix: MessagePrefix = MessagePrefix("§cReport", PrefixFormat.Main)
+		val prefix: MessagePrefix = MessagePrefix(Component.text("Report", NamedTextColor.RED), PrefixFormat.Main)
     }
 }
