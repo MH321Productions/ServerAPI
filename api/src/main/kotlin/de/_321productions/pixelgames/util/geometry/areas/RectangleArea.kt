@@ -1,6 +1,8 @@
-package io.github.mh321productions.serverapi.util.geometry
+package de._321productions.pixelgames.util.geometry.areas
 
-import org.bukkit.Location
+import de._321productions.pixelgames.util.geometry.Area
+import de._321productions.pixelgames.util.geometry.minus
+import de._321productions.pixelgames.util.geometry.plus
 import org.bukkit.util.Vector
 
 /**
@@ -11,7 +13,7 @@ import org.bukkit.util.Vector
  *
  * @author 321Productions
  */
-class Area(v1: Vector, v2: Vector) {
+class RectangleArea(v1: Vector, v2: Vector) : Area {
 
     /**
      * A simple implementation of a 3D rectangular shape
@@ -38,13 +40,11 @@ class Area(v1: Vector, v2: Vector) {
     val v1 = Vector.getMinimum(v1, v2)
     val v2 = Vector.getMaximum(v1, v2)
 
-    infix operator fun contains(vec: Vector): Boolean {
+    override infix operator fun contains(vec: Vector): Boolean {
         return (
             vec.x in v1.x .. v2.x &&
             vec.y in v1.y .. v2.y &&
             vec.z in v1.z .. v2.z
         )
     }
-
-    infix operator fun contains(loc: Location) = contains(loc.toVector())
 }

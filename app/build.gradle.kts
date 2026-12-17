@@ -1,12 +1,12 @@
 import java.time.LocalDate
 
 plugins {
-    kotlin("jvm") version "2.4.21"
+    alias(libs.plugins.kotlin)
     alias(libs.plugins.shadow)
 }
 
 group = "de.321productions.pixelgames"
-version = "0.1.0"
+version = rootProject.version
 
 kotlin {
     jvmToolchain(25)
@@ -24,6 +24,7 @@ dependencies {
     testImplementation("com.google.code.gson:gson:2.10")
 
     implementation(libs.kotlinx.coroutines)
+    implementation(project(":api"))
 
     compileOnly(libs.api.paper)
     compileOnly(libs.api.vault)

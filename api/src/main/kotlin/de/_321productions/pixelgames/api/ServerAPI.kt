@@ -1,13 +1,12 @@
-package io.github.mh321productions.serverapi.api
+package de._321productions.pixelgames.api
 
-import io.github.mh321productions.serverapi.module.Module
-import io.github.mh321productions.serverapi.module.ModuleType
+import de._321productions.pixelgames.module.Module
+import de._321productions.pixelgames.module.ModuleType
 import io.github.mh321productions.serverapi.util.permission.PermissionHandler
-import io.github.mh321productions.serverapi.module.nick.NickModule
 import org.bukkit.entity.Player
 
 /**
- * Das Hauptinterface der Plugin-API.
+ * The main interface of the PixelGames API.
  *
  * Von hier aus können sich die Sub-Plugins in die verschiedenen Module registrieren,
  * um mit der API zu kommunizieren und zu arbeiten.
@@ -15,16 +14,16 @@ import org.bukkit.entity.Player
  * @author 321Productions
  */
 interface ServerAPI {
+
     /**
-     * Gibt alle geladenen Module zurück
-     * @return Eine Liste aller geladenen Module
+     * A list of all loaded modules
      */
     val loadedModules: List<Module>
 
     /**
-     * Fragt ab, ob ein Modul geladen und betriebsbereit ist
-     * @param type Der Typ des abzufragenden Moduls
-     * @return Ob das besagte Modul geladen ist
+     * Checks if a module is loaded and ready
+     * @param type The module type
+     * @return Whether the module is ready
      */
     fun isModuleLoaded(type: ModuleType<*>): Boolean
 

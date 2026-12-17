@@ -1,4 +1,4 @@
-package io.github.mh321productions.serverapi.util.events
+package de._321productions.pixelgames.util.events
 
 import org.bukkit.event.Event
 import org.bukkit.event.HandlerList

@@ -6,14 +6,6 @@ import net.kyori.adventure.text.format.NamedTextColor
 import net.kyori.adventure.text.format.TextDecoration
 
 /**
- * Diese Klasse definiert ein Präfix, welches vom [MessageFormatter] <br></br>
- * verwendet wird, um Chat-Messages an Spieler zu vereinheitlichen. <br></br>
- * Jedes Sub-Plugin kann eigene Präfixe erstellen und ohne Registrierung <br></br>
- * direkt nutzen.
- * @author 321Productions
- */
-
-/**
  * This class defines a reusable prefix to standardize chat and plugin messages.
  * Each sub-plugin can create own prefixes and use those directly.
  *

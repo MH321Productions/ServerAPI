@@ -1,4 +1,4 @@
-package io.github.mh321productions.serverapi.util.geometry
+package de._321productions.pixelgames.util.geometry
 
 import org.bukkit.util.Vector
 

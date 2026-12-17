@@ -1,4 +1,4 @@
-package io.github.mh321productions.serverapi.util.trigger
+package de._321productions.pixelgames.util.trigger
 
 import org.bukkit.entity.Player
 

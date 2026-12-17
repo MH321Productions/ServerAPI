@@ -1,6 +1,6 @@
-package io.github.mh321productions.serverapi.util.trigger.triggers
+package de._321productions.pixelgames.util.trigger.triggers
 
-import io.github.mh321productions.serverapi.util.trigger.AbstractTrigger
+import de._321productions.pixelgames.util.trigger.AbstractTrigger
 import org.bukkit.Location
 import org.bukkit.event.EventHandler
 import org.bukkit.event.block.Action

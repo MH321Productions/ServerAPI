@@ -1,8 +1,7 @@
 import java.time.LocalDate
 
 plugins {
-    kotlin("jvm") version "2.4.21"
-
+    alias(libs.plugins.kotlin)
     alias(libs.plugins.dokka)
 
     `maven-publish`
@@ -10,7 +9,7 @@ plugins {
 }
 
 group = "de.321productions.pixelgames"
-version = "0.1.0"
+version = rootProject.version
 
 kotlin {
     jvmToolchain(25)

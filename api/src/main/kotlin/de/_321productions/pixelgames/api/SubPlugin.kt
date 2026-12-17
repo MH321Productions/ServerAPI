@@ -1,9 +1,7 @@
-package io.github.mh321productions.serverapi.api
+package de._321productions.pixelgames.api
 
 import io.github.mh321productions.serverapi.module.config.ConfigInfo
-import io.github.mh321productions.serverapi.module.report.ReportModule
-import io.github.mh321productions.serverapi.util.trigger.Trigger
-import io.github.mh321productions.serverapi.module.party.PartyModule
+import de._321productions.pixelgames.util.trigger.Trigger
 import org.bukkit.World
 import org.bukkit.entity.Player
 import org.bukkit.plugin.Plugin
@@ -60,7 +58,6 @@ interface SubPlugin {
 
     /**
      * Die Klassen der Konfiguration und Statistiken, die für jeden Spieler gespeichert werden sollen
-     * @see ServerSubPlugin
      */
     val configInfo: ConfigInfo
 

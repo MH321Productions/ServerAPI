@@ -1,7 +1,7 @@
-package io.github.mh321productions.serverapi.util.trigger.triggers
+package de._321productions.pixelgames.util.trigger.triggers
 
-import io.github.mh321productions.serverapi.util.geometry.Area
-import io.github.mh321productions.serverapi.util.trigger.AbstractTrigger
+import de._321productions.pixelgames.util.geometry.Area
+import de._321productions.pixelgames.util.trigger.AbstractTrigger
 import org.bukkit.World
 import org.bukkit.entity.Player
 import org.bukkit.event.EventHandler
@@ -10,11 +10,15 @@ import org.bukkit.plugin.Plugin
 
 /**
  * Triggers which fire when a player is inside a given area
+ *
+ * @author 321Productions
  */
 object AreaTrigger {
 
     /**
      * This trigger only fires once when a player **enters** the area and can only fire again when a player leaves the area and re-enters.
+     *
+     * @author 321Productions
      */
     class Toggle(val world: World, val area: Area, override val hint: String, plugin: Plugin) : AbstractTrigger(plugin) {
 
@@ -38,7 +42,9 @@ object AreaTrigger {
     }
 
     /**
-     * This trigger always fires whenever a player enterrsmoves inside the area
+     * This trigger always fires whenever a player enters/moves inside the area
+     *
+     * @author 321Productions
      */
     class Always(val world: World, val area: Area, override val hint: String, plugin: Plugin) : AbstractTrigger(plugin) {
         @EventHandler

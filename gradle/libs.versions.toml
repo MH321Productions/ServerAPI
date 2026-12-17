@@ -1,4 +1,5 @@
 [plugins]
+kotlin = { id = "org.jetbrains.kotlin.jvm", version = "2.5.0" }
 dokka = {id = "org.jetbrains.dokka", version.ref = "dokka"}
 dokka-javadoc = {id = "org.jetbrains.dokka-javadoc", version.ref = "dokka"}
 shadow = {id = "com.gradleup.shadow", version = "9.6.1"}
