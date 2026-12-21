@@ -1,5 +1,5 @@
 name: ServerAPI
-main: io.github.mh321productions.serverapi.Main
+main: de._321productions.pixelgames.Main
 version: ${version}
 author: 321Productions
 api-version: 26.3
