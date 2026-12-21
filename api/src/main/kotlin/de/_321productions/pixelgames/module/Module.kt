@@ -15,6 +15,7 @@ import de._321productions.pixelgames.api.SubPlugin
 interface Module {
 
     val type: ModuleType<out Module>
+    val initialized: Boolean
 
     /**
      * Register a sub-plugin with the module (i.e. indicate that You want to use it).

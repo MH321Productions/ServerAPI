@@ -1,7 +1,7 @@
-package io.github.mh321productions.serverapi.util.permission
+package de._321productions.pixelgames.util.permissions
 
 /**
- * Eine Sammlung der Ränge auf unserem Server
+ * A collection of the ranks on our server
  * @author 321Productions
  */
 enum class DefaultRank(val rankName: String) {

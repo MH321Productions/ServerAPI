@@ -1,20 +1,11 @@
-package io.github.mh321productions.serverapi.api
+package de._321productions.pixelgames.api
 
-import io.github.mh321productions.serverapi.Main
-import io.github.mh321productions.serverapi.module.Module
-import io.github.mh321productions.serverapi.module.ModuleType
-import io.github.mh321productions.serverapi.module.chat.ChatModule
-import io.github.mh321productions.serverapi.module.config.ConfigModule
-import io.github.mh321productions.serverapi.module.friend.FriendModule
-import io.github.mh321productions.serverapi.module.log.LogModule
-import io.github.mh321productions.serverapi.module.nick.NickModule
-import io.github.mh321productions.serverapi.module.npc.NPCModule
-import io.github.mh321productions.serverapi.module.party.PartyModule
-import io.github.mh321productions.serverapi.module.realtime.RealtimeModule
-import io.github.mh321productions.serverapi.module.report.ReportModule
-import io.github.mh321productions.serverapi.util.annotations.DoNotDocument
-import io.github.mh321productions.serverapi.util.collection.CounterSet
-import io.github.mh321productions.serverapi.util.permission.PermissionHandler
+import de._321productions.pixelgames.Main
+import de._321productions.pixelgames.module.AbstractModule
+import de._321productions.pixelgames.module.Module
+import de._321productions.pixelgames.module.ModuleType
+import de._321productions.pixelgames.module.config.ConfigModuleImpl
+import de._321productions.pixelgames.util.collection.CounterSet
 import org.bukkit.entity.Player
 import org.bukkit.plugin.ServicePriority
 
@@ -22,11 +13,10 @@ import org.bukkit.plugin.ServicePriority
  * Intern: Die Implementierung der [ServerAPI]
  * @author 321Productions
  */
-@DoNotDocument
-class APIImplementation(private val plugin: Main) : ServerAPI {
+class ApiImpl(private val plugin: Main) : ServerAPI {
 
-    override val loadedModules = mutableListOf<Module>()
-    val loadedSubs: CounterSet<SubPlugin> = CounterSet()
+    override val loadedModules = mutableListOf<AbstractModule>()
+    val loadedSubs = CounterSet<SubPlugin>()
 
     private val nickModule: NickModule
 
@@ -40,7 +30,7 @@ class APIImplementation(private val plugin: Main) : ServerAPI {
 
         //TODO: Module starten
         addModule(LogModule(plugin, this))
-        addModule(ConfigModule(plugin, this))
+        addModule(ConfigModuleImpl(plugin, this))
         addModule(ReportModule(plugin, this))
         addModule(ChatModule(plugin, this))
         addModule(RealtimeModule(plugin, this))
@@ -50,7 +40,7 @@ class APIImplementation(private val plugin: Main) : ServerAPI {
         addModule(PartyModule(plugin, this))
     }
 
-    private fun <T: Module> addModule(module: T): T {
+    private fun <T: AbstractModule> addModule(module: T): T {
         if (module.init()) loadedModules.add(module)
         return module
     }
@@ -94,12 +84,9 @@ class APIImplementation(private val plugin: Main) : ServerAPI {
 
     fun getControllingPlugin(player: Player): SubPlugin? {
         for (sub in loadedSubs) if (sub.isPlayerInGame(player)) {
-            //plugin.getLogger().info(player.getName() + " wird vom Sub-Plugin \"" + sub.getName() + "\" kontrolliert");
             return sub
         }
 
-
-        //plugin.getLogger().info(player.getName() + " wird von keinem Sub-Plugin kontrolliert");
         return null
     }
 

@@ -1,19 +1,14 @@
-package io.github.mh321productions.serverapi.module.config
+package de._321productions.pixelgames.module.config
 
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.google.gson.JsonParseException
 import com.google.gson.JsonParser
-import io.github.mh321productions.serverapi.Main
-import io.github.mh321productions.serverapi.api.ServerSubPlugin
-import io.github.mh321productions.serverapi.api.SubPlugin
+import de._321productions.pixelgames.Main
+import de._321productions.pixelgames.api.ServerSubPlugin
+import de._321productions.pixelgames.api.SubPlugin
 import io.github.mh321productions.serverapi.module.config.server.ServerConfig
-import java.io.File
-import java.io.FileInputStream
-import java.io.FileOutputStream
-import java.io.IOException
-import java.io.InputStreamReader
-import java.io.OutputStreamWriter
+import java.io.*
 import java.util.*
 import java.util.logging.Level
 import java.util.zip.GZIPInputStream
@@ -22,18 +17,18 @@ import java.util.zip.GZIPOutputStream
 /**
  * The abstract wrapper for a configuration file
  */
-abstract class Config(protected val main: Main, protected val module: ConfigModule, protected val file: File, private val getDeserializeClass: (ConfigInfo) -> Class<*>) {
+abstract class ConfigImpl(protected val main: Main, protected val module: ConfigModuleImpl, protected val file: File, private val getDeserializeClass: (ConfigInfo) -> Class<*>) : Config {
 
     private val entries = mutableMapOf<SubPlugin, Any>()
     private var root = JsonObject()
     private val gson = Gson()
 
-    val server: ServerConfig
+    override val server: ServerConfig
         get() = getEntry(ServerSubPlugin.instance) as ServerConfig
 
-    fun hasEntry(subPlugin: SubPlugin) = entries.containsKey(subPlugin)
+    override fun hasEntry(subPlugin: SubPlugin) = entries.containsKey(subPlugin)
 
-    fun getEntry(subPlugin: SubPlugin): Any {
+    override fun getEntry(subPlugin: SubPlugin): Any {
         val entry = entries[subPlugin]
         if (entry != null) return entry
 
@@ -47,13 +42,13 @@ abstract class Config(protected val main: Main, protected val module: ConfigModu
         return newEntry
     }
 
-    fun setEntry(subPlugin: SubPlugin, entry: Any) {
+    override fun setEntry(subPlugin: SubPlugin, entry: Any) {
         val info = module.pluginConfigClasses[subPlugin] ?: throw IllegalStateException("The plugin ${subPlugin.name} is not registered")
         require(entry.javaClass == getDeserializeClass(info)) {"The config entry for the plugin ${subPlugin.name} doesn't match the registered class" }
         entries[subPlugin] = entry
     }
 
-    fun removeEntry(subPlugin: SubPlugin) {
+    override fun removeEntry(subPlugin: SubPlugin) {
         entries.remove(subPlugin)
     }
 
@@ -80,15 +75,15 @@ abstract class Config(protected val main: Main, protected val module: ConfigModu
         return try {
             val jsonEntries = root.asMap()
             val serializedEntries = entries
-                .map { (subPlugin, entry) -> Pair(subPlugin.configInfo.jsonName, gson.toJsonTree(entry, getDeserializeClass(subPlugin.configInfo)).asJsonObject) }
+                .map { [subPlugin, entry] -> Pair(subPlugin.configInfo.jsonName, gson.toJsonTree(entry, getDeserializeClass(subPlugin.configInfo)).asJsonObject) }
                 .toMap()
 
             //Add serialized (and maybe changed) and non-serialized entries to the output json
             val json = JsonObject()
-            serializedEntries.forEach { (jsonName, entry) -> json.add(jsonName, entry) }
+            serializedEntries.forEach { [jsonName, entry] -> json.add(jsonName, entry) }
             jsonEntries
                 .filterKeys { !serializedEntries.containsKey(it) }
-                .forEach { (jsonName, entry) -> json.add(jsonName, entry) }
+                .forEach { [jsonName, entry] -> json.add(jsonName, entry) }
 
             val writer = OutputStreamWriter(GZIPOutputStream(FileOutputStream(file)), Charsets.UTF_8)
             writer.write(gson.toJson(json))
@@ -101,14 +96,12 @@ abstract class Config(protected val main: Main, protected val module: ConfigModu
     }
 }
 
-data class ConfigInfo(val jsonName: String, val configClazz: Class<*>?, val statClazz: Class<*>?)
-
 /**
  * The wrapper for a player's changeable settings
  */
-class PlayerConfig(main: Main, module: ConfigModule, val uuid: UUID) : Config(main, module, module.files.getPlayerConfigFile(uuid), {info -> info.configClazz ?: throw IllegalStateException("No config class specified")})
+class PlayerConfig(main: Main, module: ConfigModuleImpl, uuid: UUID) : ConfigImpl(main, module, module.files.getPlayerConfigFile(uuid), { info -> info.configClazz ?: throw IllegalStateException("No config class specified")})
 
 /**
  * The wrapper for a player's statistics, only changeable by plugins
  */
-class PlayerStats(main: Main, module: ConfigModule, val uuid: UUID) : Config(main, module, module.files.getPlayerStatFile(uuid), {info -> info.statClazz ?: throw IllegalStateException("No stat class specified")})
+class PlayerStats(main: Main, module: ConfigModuleImpl, uuid: UUID) : ConfigImpl(main, module, module.files.getPlayerStatFile(uuid), { info -> info.statClazz ?: throw IllegalStateException("No stat class specified")})

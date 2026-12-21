@@ -1,7 +1,7 @@
-package io.github.mh321productions.serverapi.module.config
+package de._321productions.pixelgames.module.config
 
-import io.github.mh321productions.serverapi.Main
-import io.github.mh321productions.serverapi.module.ModuleType
+import de._321productions.pixelgames.Main
+import de._321productions.pixelgames.module.ModuleType
 import java.io.File
 import java.util.*
 

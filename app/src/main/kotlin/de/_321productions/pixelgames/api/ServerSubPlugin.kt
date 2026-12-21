@@ -1,11 +1,9 @@
-package io.github.mh321productions.serverapi.api
+package de._321productions.pixelgames.api
 
-import io.github.mh321productions.serverapi.Main
-import io.github.mh321productions.serverapi.api.SubPlugin.PlayerFilter
-import io.github.mh321productions.serverapi.module.config.ConfigInfo
+import de._321productions.pixelgames.Main
+import de._321productions.pixelgames.module.config.ConfigInfo
+import de._321productions.pixelgames.util.trigger.Trigger
 import io.github.mh321productions.serverapi.module.config.server.ServerConfig
-import io.github.mh321productions.serverapi.util.annotations.DoNotDocument
-import io.github.mh321productions.serverapi.util.trigger.Trigger
 import org.bukkit.World
 import org.bukkit.entity.Player
 
@@ -15,7 +13,6 @@ import org.bukkit.entity.Player
  * um z.B. Reportgründe zu spezifizieren)
  * @author 321Productions
  */
-@DoNotDocument
 class ServerSubPlugin(plugin: Main) : SubPlugin {
 
     companion object {
@@ -35,5 +32,5 @@ class ServerSubPlugin(plugin: Main) : SubPlugin {
 
     override fun isPlayerInGame(player: Player) = true
     override fun getWorldName(world: World) = world.name
-    override fun getPlayersRelativeTo(focus: Player, filter: PlayerFilter) = focus.world.players.toList()
+    override fun getPlayersRelativeTo(focus: Player, filter: SubPlugin.PlayerFilter) = focus.world.players.toList()
 }

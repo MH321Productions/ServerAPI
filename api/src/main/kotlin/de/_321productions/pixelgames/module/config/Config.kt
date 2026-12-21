@@ -15,7 +15,7 @@ interface Config {
      */
     val server: ServerConfig
 
-    fun hasEntry(subPlugin: SubPlugin)
+    fun hasEntry(subPlugin: SubPlugin): Boolean
     fun getEntry(subPlugin: SubPlugin): Any
     fun setEntry(subPlugin: SubPlugin, entry: Any)
     fun removeEntry(subPlugin: SubPlugin)

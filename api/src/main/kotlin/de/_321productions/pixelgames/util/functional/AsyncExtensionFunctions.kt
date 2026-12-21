@@ -1,4 +1,4 @@
-package io.github.mh321productions.serverapi.util.functional
+package de._321productions.pixelgames.util.functional
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

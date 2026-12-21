@@ -1,6 +1,11 @@
-package io.github.mh321productions.serverapi.util.permission
+package de._321productions.pixelgames.util.permissions
 
-import io.github.mh321productions.serverapi.Main
+import de._321productions.pixelgames.Main
+import net.kyori.adventure.text.Component
+import net.kyori.adventure.text.TextComponent
+import net.kyori.adventure.text.format.NamedTextColor
+import net.kyori.adventure.text.format.Style
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer
 import net.luckperms.api.LuckPerms
 import net.luckperms.api.model.group.Group
 import net.luckperms.api.node.NodeType
@@ -11,31 +16,23 @@ import org.bukkit.permissions.Permission
 
 /**
  * Eine Util-Klasse, die Informationen über einen Spielerrang enthält. <br></br>
- * Sie wird vom [PermissionHandler] geladen.
+ * Sie wird vom [PermissionHandlerImpl] geladen.
  * @author 321Productions
  */
-class Rank internal constructor(private val plugin: Main, val group: Group, private val lp: LuckPerms) {
+class RankImpl internal constructor(private val plugin: Main, val group: Group, private val lp: LuckPerms): Rank {
 
-    companion object {
-        @JvmStatic
-        fun sortByWeight(a: Rank, b: Rank) = b.weight.compareTo(a.weight)
-    }
-
-    val weight = group.weight.orElse(0)
-    val name = group.name
-    val displayName = group.displayName?.replace('&', '§') ?: name
-    val prefix: String
-    val suffix: String
-    val color: String
-
-    private val _nodes = mutableMapOf<String, Boolean>()
-    private val _subGroups = mutableListOf<String>()
+    override val weight = group.weight.orElse(0)
+    override val name = group.name
+    override val displayName = group.displayName?.replace('&', '§') ?: Component.text(name)
+    override val prefix: TextComponent
+    override val suffix: TextComponent
+    override val style: Style
 
     val nodes: Map<String, Boolean>
-        get() = _nodes
+        field = mutableMapOf<String, Boolean>()
 
     val subGroups: List<String>
-    	get() = _subGroups
+        field = mutableListOf<String>()
 
     init {
         //Prefix
@@ -63,9 +60,9 @@ class Rank internal constructor(private val plugin: Main, val group: Group, priv
                 index++
             }
 
-            color = builder.toString()
+            style = LegacyComponentSerializer.legacySection().deserialize(builder.toString()).style()
         } else {
-            color = "§7"
+            style = Style.style(NamedTextColor.GRAY)
         }
     }
 
@@ -78,37 +75,39 @@ class Rank internal constructor(private val plugin: Main, val group: Group, priv
         var perm: Permission?
         var child: Map.Entry<String, Boolean>
 
+        subGroups.clear()
+        nodes.clear()
 
-        //subGroups.add(group);
+
         for (n in group.resolveInheritedNodes(QueryOptions.nonContextual())) {
-            if (_nodes.containsKey(n.key)) continue  //Wenn der Node bereits enthalten ist
+            if (nodes.containsKey(n.key)) continue  //Wenn der Node bereits enthalten ist
 
             if (n.type === NodeType.INHERITANCE) { //Wenn es eine Gruppe ist
                 i = n as InheritanceNode
                 g = lp.groupManager.getGroup(i.groupName)
                 plugin.logger.info("[Rank " + group.name + "]: Loading Group " + i.groupName)
                 if (!names.contains(i.groupName) && g != null) names.add(i.groupName)
-            } else if (n is PermissionNode && n.getValue()) { //Permission-Node mit evtl Kindern
-                _nodes[n.getKey()] = n.getValue() //Normaler Knoten, einfügen
-                perm = plugin.server.pluginManager.getPermission(n.getKey())
+            } else if (n is PermissionNode && n.value) { //Permission-Node mit evtl Kindern
+                nodes[n.key] = n.value //Normaler Knoten, einfügen
+                perm = plugin.server.pluginManager.getPermission(n.key)
                 if (perm != null) {
                     children.addAll(perm.children.entries)
 
                     while (children.isNotEmpty()) { //Kinder rekursiv durchgehen (Tiefensuche)
                         child = children.removeAt(0)
-                        if (!_nodes.containsKey(child.key)) _nodes[child.key] = child.value
+                        if (!nodes.containsKey(child.key)) nodes[child.key] = child.value
 
                         perm = plugin.server.pluginManager.getPermission(child.key)
                         if (perm != null) children.addAll(0, perm.children.entries)
                     }
                 }
             } else {
-                _nodes[n.key] = n.value //Normaler Knoten, einfügen
+                nodes[n.key] = n.value //Normaler Knoten, einfügen
             }
         }
 
-        _subGroups.clear()
-        _subGroups.addAll(names)
+        subGroups.clear()
+        subGroups.addAll(names)
     }
 
     /**
@@ -116,30 +115,30 @@ class Rank internal constructor(private val plugin: Main, val group: Group, priv
      * @param permission Die Permission
      * @return Den Wert, oder `false`, wenn die Permission nicht vorhanden ist
      */
-    fun hasPermission(permission: String) = _nodes.getOrDefault(permission, false)
+    fun hasPermission(permission: String) = nodes.getOrDefault(permission, false)
 
     /**
      * Frägt ab, ob dieser Rang vom gegebenen erbt
      * @param group Der Name des abzufragenden Ranges
      * @return Ob dieser Rang vom gegebenen erbt
      */
-    fun hasSubGroup(group: String) = _subGroups.contains(group)
+    fun hasSubGroup(group: String) = subGroups.contains(group)
 
     /**
      * Frägt ab, ob dieser Rang vom gegebenen erbt
      * @param group Der abzufragende Rang
      * @return Ob dieser Rang vom gegebenen erbt
      */
-    fun hasSubGroup(group: Rank) = hasSubGroup(group.name)
+    fun hasSubGroup(group: RankImpl) = hasSubGroup(group.name)
 
     /**
      * Gibt zurück, ob eine Permission definiert wird
      * @param permission Die Permission
      * @return Ob sie vom Rang definiert wird
      */
-    fun definesPermission(permission: String) = _nodes.containsKey(permission)
+    fun definesPermission(permission: String) = nodes.containsKey(permission)
 
-    fun toDisplayString() = ("$name $displayName $prefix $suffix $weight $color").replace('§', '&')
+    fun toDisplayString() = ("$name $displayName $prefix $suffix $weight $style").replace('§', '&')
 
     /**
      * Testet einen Rang nach der Luckperms Permission ("group.&lt;name&gt;")

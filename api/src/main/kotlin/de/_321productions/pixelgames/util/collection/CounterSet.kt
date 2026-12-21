@@ -1,4 +1,4 @@
-package io.github.mh321productions.serverapi.util.collection
+package de._321productions.pixelgames.util.collection
 
 /**
  * An implementation of a set that counts, how often an object is added

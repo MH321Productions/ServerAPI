@@ -1,8 +1,7 @@
 package de._321productions.pixelgames.module
 
-import de._321productions.pixelgames.module.Module
+import de._321productions.pixelgames.module.config.ConfigModule
 import io.github.mh321productions.serverapi.module.chat.ChatModule
-import io.github.mh321productions.serverapi.module.config.ConfigModule
 import io.github.mh321productions.serverapi.module.friend.FriendModule
 import io.github.mh321productions.serverapi.module.log.LogModule
 import io.github.mh321productions.serverapi.module.nick.NickModule

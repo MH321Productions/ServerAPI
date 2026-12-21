@@ -2,23 +2,21 @@ package de._321productions.pixelgames
 
 import com.comphenix.protocol.ProtocolLibrary
 import com.comphenix.protocol.ProtocolManager
-import io.github.mh321productions.serverapi.api.APIImplementation
-import io.github.mh321productions.serverapi.api.ServerSubPlugin
+import de._321productions.pixelgames.api.ApiImpl
+import de._321productions.pixelgames.api.ServerSubPlugin
 import io.github.mh321productions.serverapi.command.PixelExecutor
 import io.github.mh321productions.serverapi.util.config.PluginConfig
 import io.github.mh321productions.serverapi.util.io.PixelFilesystem
 import io.github.mh321productions.serverapi.util.logging.PixelLogManager
-import io.github.mh321productions.serverapi.util.permission.PermissionHandler
-import io.github.mh321productions.serverapi.util.testing.NodeTest
-import io.github.mh321productions.serverapi.util.testing.ResourcePackTest
+import de._321productions.pixelgames.util.permissions.PermissionHandlerImpl
 import org.bukkit.plugin.java.JavaPlugin
 
 class Main : JavaPlugin() {
 	lateinit var filesystem: PixelFilesystem
     private lateinit var logManager: PixelLogManager
-	lateinit var api: APIImplementation
+	lateinit var api: ApiImpl
 	lateinit var cmd: PixelExecutor<Main>
-	lateinit var perms: PermissionHandler
+	lateinit var perms: PermissionHandlerImpl
     lateinit var protocol: ProtocolManager
     lateinit var conf: PluginConfig
 
@@ -35,14 +33,14 @@ class Main : JavaPlugin() {
         filesystem = PixelFilesystem(this)
         logManager = PixelLogManager(this)
         cmd = PixelExecutor(this)
-        perms = PermissionHandler(this)
+        perms = PermissionHandlerImpl(this)
 
         //API starten
-        api = APIImplementation(this)
+        api = ApiImpl(this)
 
         //Testing
-        cmd.registerCommand("pack", ResourcePackTest(this, api))
-        cmd.registerCommand("node", NodeTest(this, api))
+        /*cmd.registerCommand("pack", ResourcePackTest(this, api))
+        cmd.registerCommand("node", NodeTest(this, api))*/
     }
 
     override fun onDisable() {

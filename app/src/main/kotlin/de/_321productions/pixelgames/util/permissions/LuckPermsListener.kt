@@ -1,6 +1,6 @@
-package io.github.mh321productions.serverapi.util.permission
+package de._321productions.pixelgames.util.permissions
 
-import io.github.mh321productions.serverapi.Main
+import de._321productions.pixelgames.Main
 import net.luckperms.api.LuckPerms
 import net.luckperms.api.event.EventBus
 import net.luckperms.api.event.EventSubscription
@@ -9,7 +9,7 @@ import net.luckperms.api.event.group.GroupDataRecalculateEvent
 import net.luckperms.api.event.user.UserDataRecalculateEvent
 import org.bukkit.plugin.java.JavaPlugin
 
-class LuckPermsListener(private val plugin: Main, private val permissionHandler: PermissionHandler, lp: LuckPerms) {
+class LuckPermsListener(private val plugin: Main, private val permissionHandler: PermissionHandlerImpl, lp: LuckPerms) {
 
     private val log = plugin.logger
     private val eventBus = lp.eventBus
