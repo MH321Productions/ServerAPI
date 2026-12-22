@@ -1,6 +1,7 @@
 package de._321productions.pixelgames.util.permissions
 
 import de._321productions.pixelgames.Main
+import de._321productions.pixelgames.util.message.asAmpersandTextComponent
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.TextComponent
 import net.kyori.adventure.text.format.NamedTextColor
@@ -23,7 +24,7 @@ class RankImpl internal constructor(private val plugin: Main, val group: Group, 
 
     override val weight = group.weight.orElse(0)
     override val name = group.name
-    override val displayName = group.displayName?.replace('&', '§') ?: Component.text(name)
+    override val displayName = group.displayName?.asAmpersandTextComponent() ?: Component.text(name)
     override val prefix: TextComponent
     override val suffix: TextComponent
     override val style: Style
@@ -37,33 +38,16 @@ class RankImpl internal constructor(private val plugin: Main, val group: Group, 
     init {
         //Prefix
         val pre = group.getNodes(NodeType.PREFIX)
-        prefix = if (!pre.isEmpty()) pre.stream().toList()[0].metaValue.replace('&', '§')
-        else ""
+        prefix = if (!pre.isEmpty()) pre.first().metaValue.asAmpersandTextComponent() else Component.empty()
 
 
         //Suffix
         val s = group.getNodes(NodeType.SUFFIX)
-        suffix = if (!s.isEmpty()) pre.stream().toList()[0].metaValue.replace('&', '§')
-        else ""
+        suffix = if (!s.isEmpty()) s.first().metaValue.asAmpersandTextComponent() else Component.empty()
 
 
-        //Farbe
-        if (prefix.startsWith("§")) {
-            var index = 1
-            val builder = StringBuilder("§")
-            builder.append(prefix[index])
-            index++
-
-            while (index < prefix.length && prefix[index] == '§') {
-                index++
-                builder.append(prefix[index])
-                index++
-            }
-
-            style = LegacyComponentSerializer.legacySection().deserialize(builder.toString()).style()
-        } else {
-            style = Style.style(NamedTextColor.GRAY)
-        }
+        //Color
+        style = if (prefix.hasStyling()) prefix.style() else Style.style(NamedTextColor.GRAY)
     }
 
     fun loadPermissions() {
@@ -110,33 +94,10 @@ class RankImpl internal constructor(private val plugin: Main, val group: Group, 
         subGroups.addAll(names)
     }
 
-    /**
-     * Gibt den Wert einer Permission zurück
-     * @param permission Die Permission
-     * @return Den Wert, oder `false`, wenn die Permission nicht vorhanden ist
-     */
-    fun hasPermission(permission: String) = nodes.getOrDefault(permission, false)
-
-    /**
-     * Frägt ab, ob dieser Rang vom gegebenen erbt
-     * @param group Der Name des abzufragenden Ranges
-     * @return Ob dieser Rang vom gegebenen erbt
-     */
-    fun hasSubGroup(group: String) = subGroups.contains(group)
-
-    /**
-     * Frägt ab, ob dieser Rang vom gegebenen erbt
-     * @param group Der abzufragende Rang
-     * @return Ob dieser Rang vom gegebenen erbt
-     */
-    fun hasSubGroup(group: RankImpl) = hasSubGroup(group.name)
-
-    /**
-     * Gibt zurück, ob eine Permission definiert wird
-     * @param permission Die Permission
-     * @return Ob sie vom Rang definiert wird
-     */
-    fun definesPermission(permission: String) = nodes.containsKey(permission)
+    override fun hasPermission(permission: String) = nodes.getOrDefault(permission, false)
+    override fun hasSubGroup(group: String) = subGroups.contains(group)
+    override fun hasSubGroup(group: Rank) = hasSubGroup(group.name)
+    override fun definesPermission(permission: String) = nodes.containsKey(permission)
 
     fun toDisplayString() = ("$name $displayName $prefix $suffix $weight $style").replace('§', '&')
 

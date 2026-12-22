@@ -6,6 +6,7 @@ import de._321productions.pixelgames.module.Module
 import de._321productions.pixelgames.module.ModuleType
 import de._321productions.pixelgames.module.config.ConfigModuleImpl
 import de._321productions.pixelgames.util.collection.CounterSet
+import de._321productions.pixelgames.util.permissions.PermissionHandlerImpl
 import org.bukkit.entity.Player
 import org.bukkit.plugin.ServicePriority
 
@@ -90,7 +91,7 @@ class ApiImpl(private val plugin: Main) : ServerAPI {
         return null
     }
 
-    override val permissionHandler: PermissionHandler
+    override val permissionHandler: PermissionHandlerImpl
         get() = plugin.perms
 
     override fun isPlayerNicked(player: Player): Boolean {

@@ -1,4 +1,4 @@
-package io.github.mh321productions.serverapi.util.io
+package de._321productions.pixelgames.util.io
 
 import java.io.*
 import java.nio.charset.StandardCharsets
@@ -51,6 +51,7 @@ object PixelIO {
      * @param lines Die Zeilen, die geschrieben werden sollen
      * @throws IOException Wenn es einen Fehler beim Schreiben gibt (es wird versucht, noch alles noch zu schließen)
      */
+    @JvmStatic
     @Throws(IOException::class)
     fun writeLines(file: File, lines: List<String>) {
         var writer: BufferedWriter? = null

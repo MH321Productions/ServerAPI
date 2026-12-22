@@ -1,15 +1,15 @@
-package io.github.mh321productions.serverapi.module.log
+package de._321productions.pixelgames.module.log
 
-import io.github.mh321productions.serverapi.Main
-import io.github.mh321productions.serverapi.api.SubPlugin
-import io.github.mh321productions.serverapi.util.logging.PixelLogHandler
+import de._321productions.pixelgames.Main
+import de._321productions.pixelgames.api.SubPlugin
+import de._321productions.pixelgames.util.logging.LogHandler
 import java.io.File
 import java.io.IOException
 import java.util.logging.Level
 import java.util.logging.Logger
 
 /**
- * This class adds/removes the [PixelLogHandler] to the logger of the [SubPlugin]
+ * This class adds/removes the [LogHandler] to the logger of the [SubPlugin]
  *
  * @param plugin The internal main class
  * @param sub The [SubPlugin] to register
@@ -18,14 +18,14 @@ import java.util.logging.Logger
 class LogManager(plugin: Main, val sub: SubPlugin) {
 
     val log: Logger = sub.logger
-    val handler: PixelLogHandler
+    val handler: LogHandler
     private val logFile: File = plugin.filesystem.getLogFile(sub)
 
     init {
         log.info("Starte API Logger")
 
         handler = try {
-            val handler = PixelLogHandler(logFile)
+            val handler = LogHandler(logFile)
             log.addHandler(handler)
             log.info("API Logger gestartet")
             handler
@@ -35,7 +35,7 @@ class LogManager(plugin: Main, val sub: SubPlugin) {
         }
     }
 
-    fun end() {
+    fun stop() {
         log.info("Stoppe API Logger")
 
         handler.close()

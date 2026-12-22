@@ -1,4 +1,4 @@
-package io.github.mh321productions.serverapi.util.message
+package de._321productions.pixelgames.util.message
 
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.ComponentLike
@@ -73,12 +73,4 @@ class MessagePrefix(content: Component, format: PrefixFormat): ComponentLike {
         @JvmField
         val Plain = MessagePrefix(Component.text(""), PrefixFormat.None)
     }
-
-    /*val simplePrefix: String = when (format) {
-        PrefixFormat.Main -> prefix + mainFormat
-        PrefixFormat.Secondary -> String.format(secondaryFormat, prefix)
-        else -> prefix
-    }
-
-    val spigotPrefix: BaseComponent = TextComponent(simplePrefix)*/
 }

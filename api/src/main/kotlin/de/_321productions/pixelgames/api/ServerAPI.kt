@@ -2,7 +2,7 @@ package de._321productions.pixelgames.api
 
 import de._321productions.pixelgames.module.Module
 import de._321productions.pixelgames.module.ModuleType
-import io.github.mh321productions.serverapi.util.permission.PermissionHandler
+import de._321productions.pixelgames.util.permissions.PermissionHandler
 import org.bukkit.entity.Player
 
 /**

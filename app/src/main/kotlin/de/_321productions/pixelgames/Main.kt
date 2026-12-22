@@ -4,16 +4,16 @@ import com.comphenix.protocol.ProtocolLibrary
 import com.comphenix.protocol.ProtocolManager
 import de._321productions.pixelgames.api.ApiImpl
 import de._321productions.pixelgames.api.ServerSubPlugin
-import io.github.mh321productions.serverapi.command.PixelExecutor
-import io.github.mh321productions.serverapi.util.config.PluginConfig
-import io.github.mh321productions.serverapi.util.io.PixelFilesystem
-import io.github.mh321productions.serverapi.util.logging.PixelLogManager
+import de._321productions.pixelgames.module.log.LogManager
+import de._321productions.pixelgames.util.config.PluginConfig
+import de._321productions.pixelgames.util.io.PixelFilesystem
 import de._321productions.pixelgames.util.permissions.PermissionHandlerImpl
+import io.github.mh321productions.serverapi.command.PixelExecutor
 import org.bukkit.plugin.java.JavaPlugin
 
 class Main : JavaPlugin() {
 	lateinit var filesystem: PixelFilesystem
-    private lateinit var logManager: PixelLogManager
+    private lateinit var logManager: LogManager
 	lateinit var api: ApiImpl
 	lateinit var cmd: PixelExecutor<Main>
 	lateinit var perms: PermissionHandlerImpl
@@ -31,7 +31,7 @@ class Main : JavaPlugin() {
         ServerSubPlugin.init(this)
         conf = PluginConfig(config)
         filesystem = PixelFilesystem(this)
-        logManager = PixelLogManager(this)
+        logManager = LogManager(this, ServerSubPlugin.instance)
         cmd = PixelExecutor(this)
         perms = PermissionHandlerImpl(this)
 

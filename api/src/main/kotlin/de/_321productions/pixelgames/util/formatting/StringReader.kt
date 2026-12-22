@@ -1,4 +1,4 @@
-package io.github.mh321productions.serverapi.util.formatting
+package de._321productions.pixelgames.util.formatting
 
 import org.bukkit.Bukkit
 import org.bukkit.Location

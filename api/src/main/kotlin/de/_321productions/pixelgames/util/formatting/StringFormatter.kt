@@ -1,6 +1,9 @@
-package io.github.mh321productions.serverapi.util.formatting
+package de._321productions.pixelgames.util.formatting
 
-import io.github.mh321productions.serverapi.util.permission.Rank
+import de._321productions.pixelgames.util.message.plus
+import de._321productions.pixelgames.util.permissions.Rank
+import net.kyori.adventure.text.Component
+import net.kyori.adventure.text.TextComponent
 import net.luckperms.api.model.user.User
 import org.bukkit.Bukkit
 import org.bukkit.Location
@@ -264,8 +267,8 @@ object StringFormatter {
      * @return Der formatierte String
      */
 	@JvmStatic
-	fun formatPlayerName(player: Player, rank: Rank): String {
-        return rank.prefix + player.displayName().toString() + rank.suffix
+	fun formatPlayerName(player: Player, rank: Rank): TextComponent {
+        return rank.prefix + player.displayName() + rank.suffix
     }
 
     /**
@@ -275,8 +278,8 @@ object StringFormatter {
      * @return Der formatierte String
      */
     @JvmStatic
-    fun formatPlayerName(uuid: UUID, rank: Rank): String {
-        return rank.prefix + Bukkit.getServer().getOfflinePlayer(uuid).name + rank.suffix
+    fun formatPlayerName(uuid: UUID, rank: Rank): TextComponent {
+        return rank.prefix + Component.text(Bukkit.getServer().getOfflinePlayer(uuid).name ?: "") + rank.suffix
     }
 
     /**
@@ -286,7 +289,7 @@ object StringFormatter {
      * @return Der formatierte String
      */
     @JvmStatic
-    fun formatPlayerName(user: User, rank: Rank): String {
-        return rank.prefix + user.friendlyName + rank.suffix
+    fun formatPlayerName(user: User, rank: Rank): TextComponent {
+        return rank.prefix + Component.text(user.friendlyName) + rank.suffix
     }
 }

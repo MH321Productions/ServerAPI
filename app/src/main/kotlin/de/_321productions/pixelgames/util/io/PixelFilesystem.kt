@@ -1,13 +1,12 @@
-package io.github.mh321productions.serverapi.util.io
+package de._321productions.pixelgames.util.io
 
-import io.github.mh321productions.serverapi.Main
-import io.github.mh321productions.serverapi.api.SubPlugin
-import io.github.mh321productions.serverapi.module.ModuleType
-import io.github.mh321productions.serverapi.util.annotations.DoNotDocument
+import de._321productions.pixelgames.Main
+import de._321productions.pixelgames.api.ServerSubPlugin
+import de._321productions.pixelgames.api.SubPlugin
+import de._321productions.pixelgames.module.ModuleType
 import java.io.File
 
-@DoNotDocument
-class PixelFilesystem(private val plugin: Main) {
+class PixelFilesystem(plugin: Main) {
     val dataFolder: File
     val baseFolder: File
 
@@ -44,6 +43,7 @@ class PixelFilesystem(private val plugin: Main) {
      * @return Die Logdatei
      */
     fun getLogFile(sub: SubPlugin): File {
-        return File(getModuleFolder(ModuleType.Logging), sub.name + ".log")
+        val filename = if (sub == ServerSubPlugin.instance) "API.log" else sub.name + ".log"
+        return File(getModuleFolder(ModuleType.Logging), filename)
     }
 }

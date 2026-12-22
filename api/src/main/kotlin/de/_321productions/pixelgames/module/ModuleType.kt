@@ -1,14 +1,7 @@
 package de._321productions.pixelgames.module
 
 import de._321productions.pixelgames.module.config.ConfigModule
-import io.github.mh321productions.serverapi.module.chat.ChatModule
-import io.github.mh321productions.serverapi.module.friend.FriendModule
-import io.github.mh321productions.serverapi.module.log.LogModule
-import io.github.mh321productions.serverapi.module.nick.NickModule
-import io.github.mh321productions.serverapi.module.npc.NPCModule
-import io.github.mh321productions.serverapi.module.party.PartyModule
-import io.github.mh321productions.serverapi.module.realtime.RealtimeModule
-import io.github.mh321productions.serverapi.module.report.ReportModule
+import de._321productions.pixelgames.module.log.LogModule
 
 class ModuleType<T: Module> private constructor(val name: String, val folder: String? = null) {
 
