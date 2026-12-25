@@ -4,11 +4,15 @@ import org.bukkit.event.Event
 import org.bukkit.event.HandlerList
 
 /**
- * A simple Kotlin wrapper around a Bukkit [Event] for easier usage
+ * A simple Kotlin implementation of a Bukkit [Event] for reference.
+ *
+ * **This class is not extendable and only serves for reference!**
+ *
+ * To write your own [Event] in Kotlin, simply copy the companion object and the [getHandlers] function in your class.
  *
  * @author 321Productions
  */
-abstract class KotlinEvent : Event() {
+sealed class KotlinEvent : Event() {
 
     companion object {
         private val handlerList = HandlerList()

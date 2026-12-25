@@ -5,6 +5,10 @@ import de._321productions.pixelgames.module.AbstractModule
 import de._321productions.pixelgames.module.Module
 import de._321productions.pixelgames.module.ModuleType
 import de._321productions.pixelgames.module.config.ConfigModuleImpl
+import de._321productions.pixelgames.module.friend.FriendModuleImpl
+import de._321productions.pixelgames.module.log.LogModuleImpl
+import de._321productions.pixelgames.module.nick.NickModuleImpl
+import de._321productions.pixelgames.module.realtime.RealtimeModuleImpl
 import de._321productions.pixelgames.util.collection.CounterSet
 import de._321productions.pixelgames.util.permissions.PermissionHandlerImpl
 import org.bukkit.entity.Player
@@ -19,7 +23,7 @@ class ApiImpl(private val plugin: Main) : ServerAPI {
     override val loadedModules = mutableListOf<AbstractModule>()
     val loadedSubs = CounterSet<SubPlugin>()
 
-    private val nickModule: NickModule
+    private val nickModule: NickModuleImpl
 
     init {
         //API als RegisteredServiceProvider registrieren
@@ -30,15 +34,15 @@ class ApiImpl(private val plugin: Main) : ServerAPI {
         plugin.logger.info("API gestartet und betriebsbereit")
 
         //TODO: Module starten
-        addModule(LogModule(plugin, this))
+        addModule(LogModuleImpl(plugin, this))
         addModule(ConfigModuleImpl(plugin, this))
-        addModule(ReportModule(plugin, this))
-        addModule(ChatModule(plugin, this))
-        addModule(RealtimeModule(plugin, this))
-        addModule(NPCModule(plugin, this))
-        nickModule = addModule(NickModule(plugin, this))
-        addModule(FriendModule(plugin, this))
-        addModule(PartyModule(plugin, this))
+//        addModule(ReportModule(plugin, this))
+//        addModule(ChatModule(plugin, this))
+        addModule(RealtimeModuleImpl(plugin, this))
+//        addModule(NPCModule(plugin, this))
+        nickModule = addModule(NickModuleImpl(plugin, this))
+        addModule(FriendModuleImpl(plugin, this))
+//        addModule(PartyModule(plugin, this))
     }
 
     private fun <T: AbstractModule> addModule(module: T): T {
@@ -94,11 +98,7 @@ class ApiImpl(private val plugin: Main) : ServerAPI {
     override val permissionHandler: PermissionHandlerImpl
         get() = plugin.perms
 
-    override fun isPlayerNicked(player: Player): Boolean {
-        return nickModule.isPlayerNicked(player)
-    }
+    override fun isPlayerNicked(player: Player) = nickModule.isPlayerNicked(player)
 
-    override fun getNickname(player: Player): String {
-        return nickModule.getNickname(player)
-    }
+    override fun getNickname(player: Player) = nickModule.getNickname(player)
 }

@@ -2,7 +2,9 @@ package de._321productions.pixelgames.api
 
 import de._321productions.pixelgames.module.Module
 import de._321productions.pixelgames.module.ModuleType
+import de._321productions.pixelgames.module.nick.NickModule
 import de._321productions.pixelgames.util.permissions.PermissionHandler
+import net.kyori.adventure.text.Component
 import org.bukkit.entity.Player
 
 /**
@@ -54,5 +56,5 @@ interface ServerAPI {
      * This method should be used for name callouts in messages etc.
      * @see NickModule.getNickname
      */
-    fun getNickname(player: Player): String
+    fun getNickname(player: Player): Component
 }

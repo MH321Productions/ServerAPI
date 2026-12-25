@@ -7,7 +7,7 @@ import com.google.gson.JsonParser
 import de._321productions.pixelgames.Main
 import de._321productions.pixelgames.api.ServerSubPlugin
 import de._321productions.pixelgames.api.SubPlugin
-import io.github.mh321productions.serverapi.module.config.server.ServerConfig
+import de._321productions.pixelgames.module.config.server.ServerConfig
 import java.io.*
 import java.util.*
 import java.util.logging.Level

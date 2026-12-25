@@ -6,3 +6,5 @@ modules:
   party:
     maxMembers: 5
     inviteTimeoutSeconds: 30
+  realtime:
+    tz: Europe/Berlin

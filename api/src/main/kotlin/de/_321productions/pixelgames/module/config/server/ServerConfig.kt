@@ -1,4 +1,4 @@
-package io.github.mh321productions.serverapi.module.config.server
+package de._321productions.pixelgames.module.config.server
 
 import java.util.UUID
 
@@ -20,7 +20,7 @@ class ServerFriendConfig {
     /**
      * Allow others to send you friend requests (Type: [Boolean], Default: true)
      */
-    var recieveInvites: Boolean = true
+    var receiveInvites: Boolean = true
 
     /**
      * Allow others to see the map you're on (Type: [Boolean], Default: true)
@@ -47,12 +47,12 @@ class ServerPartyConfig {
     /**
      * Allow others to send you party invites (Type: [PlayerTrustType] (Byte), Default: [PlayerTrustType.All])
      */
-    var recieveInvites: Byte = PlayerTrustType.All.entryValue
+    var receiveInvites: Byte = PlayerTrustType.All.entryValue
 }
 
 class ServerChatConfig {
     /**
      * Allow others to send you private messages (Type: [PlayerTrustType] (Byte), Default: [PlayerTrustType.All])
      */
-    var recieveMsg: Byte = PlayerTrustType.All.entryValue
+    var receiveMsg: Byte = PlayerTrustType.All.entryValue
 }

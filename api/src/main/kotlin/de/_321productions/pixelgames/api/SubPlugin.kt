@@ -1,6 +1,8 @@
 package de._321productions.pixelgames.api
 
 import de._321productions.pixelgames.module.config.ConfigInfo
+import de._321productions.pixelgames.module.party.PartyModule
+import de._321productions.pixelgames.module.report.ReportModule
 import de._321productions.pixelgames.util.trigger.Trigger
 import org.bukkit.World
 import org.bukkit.entity.Player

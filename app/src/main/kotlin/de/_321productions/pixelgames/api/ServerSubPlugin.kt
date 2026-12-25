@@ -3,7 +3,7 @@ package de._321productions.pixelgames.api
 import de._321productions.pixelgames.Main
 import de._321productions.pixelgames.module.config.ConfigInfo
 import de._321productions.pixelgames.util.trigger.Trigger
-import io.github.mh321productions.serverapi.module.config.server.ServerConfig
+import de._321productions.pixelgames.module.config.server.ServerConfig
 import org.bukkit.World
 import org.bukkit.entity.Player
 

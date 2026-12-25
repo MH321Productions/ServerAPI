@@ -1,4 +1,4 @@
-package io.github.mh321productions.serverapi.module.config.server
+package de._321productions.pixelgames.module.config.server
 
 /**
  * Categorize the players you "trust" for certain configs

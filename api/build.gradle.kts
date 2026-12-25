@@ -9,7 +9,7 @@ plugins {
 }
 
 group = "de.321productions.pixelgames"
-version = rootProject.version
+version = File(rootDir, "version.txt").readText().trim()
 
 kotlin {
     jvmToolchain(25)

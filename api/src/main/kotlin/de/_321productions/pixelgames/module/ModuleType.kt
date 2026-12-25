@@ -1,7 +1,14 @@
 package de._321productions.pixelgames.module
 
+import de._321productions.pixelgames.module.chat.ChatModule
 import de._321productions.pixelgames.module.config.ConfigModule
+import de._321productions.pixelgames.module.friend.FriendModule
 import de._321productions.pixelgames.module.log.LogModule
+import de._321productions.pixelgames.module.nick.NickModule
+import de._321productions.pixelgames.module.npc.NPCModule
+import de._321productions.pixelgames.module.party.PartyModule
+import de._321productions.pixelgames.module.realtime.RealtimeModule
+import de._321productions.pixelgames.module.report.ReportModule
 
 class ModuleType<T: Module> private constructor(val name: String, val folder: String? = null) {
 

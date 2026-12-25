@@ -1,7 +1,8 @@
 package de._321productions.pixelgames.util.trigger
 
-import de._321productions.pixelgames.util.events.KotlinEvent
 import org.bukkit.entity.Player
+import org.bukkit.event.Event
+import org.bukkit.event.HandlerList
 
 /**
  * This event fires when a [Trigger] triggers
@@ -11,4 +12,14 @@ import org.bukkit.entity.Player
  *
  * @author 321Productions
  */
-class TriggerEvent(val player: Player, val trigger: Trigger) : KotlinEvent()
+class TriggerEvent(val player: Player, val trigger: Trigger) : Event() {
+    companion object {
+        private val handlerList = HandlerList()
+
+        @JvmStatic
+        @Suppress("unused")
+        fun getHandlerList() = handlerList
+    }
+
+    override fun getHandlers() = handlerList
+}

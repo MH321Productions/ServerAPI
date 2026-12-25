@@ -1,7 +1,7 @@
 package de._321productions.pixelgames.module.config
 
 import de._321productions.pixelgames.api.SubPlugin
-import io.github.mh321productions.serverapi.module.config.server.ServerConfig
+import de._321productions.pixelgames.module.config.server.ServerConfig
 
 /**
  * A player config/stats containing the entries of the registered sub-plugins

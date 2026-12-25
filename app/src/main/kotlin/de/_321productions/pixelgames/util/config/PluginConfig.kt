@@ -24,11 +24,20 @@ class PluginConfig(config: FileConfiguration) {
             val inviteTimeoutSeconds = config.getInt("modules.party.inviteTimeoutSeconds")
         }
 
+        class Realtime(config: FileConfiguration) {
+
+            @JvmField
+            val tz = config.getString("modules.realtime.tz") ?: "Europe/Berlin"
+        }
+
         @JvmField
         val friend = Friend(config)
 
         @JvmField
         val party = Party(config)
+
+        @JvmField
+        val realtime = Realtime(config)
     }
 
     @JvmField

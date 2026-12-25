@@ -6,17 +6,19 @@ import de._321productions.pixelgames.api.ServerSubPlugin
 import de._321productions.pixelgames.api.SubPlugin
 import de._321productions.pixelgames.module.AbstractModule
 import de._321productions.pixelgames.module.ModuleType
+import de._321productions.pixelgames.module.friend.FriendModule
+import de._321productions.pixelgames.util.formatting.StringFormatter
 import de._321productions.pixelgames.util.functional.KotlinBukkitRunnable
-import net.kyori.adventure.text.Component
-import net.md_5.bungee.api.chat.HoverEvent
-import net.md_5.bungee.api.chat.hover.content.Text
+import net.kyori.adventure.text.Component.newline
+import net.kyori.adventure.text.Component.text
+import net.kyori.adventure.text.event.HoverEvent
+import net.kyori.adventure.text.format.NamedTextColor
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
 import org.bukkit.event.player.PlayerJoinEvent
 import org.bukkit.event.player.PlayerQuitEvent
 import org.bukkit.scheduler.BukkitTask
-import java.util.UUID
-import kotlin.compareTo
+import java.util.*
 
 class ConfigModuleImpl(main: Main, api: ApiImpl) : AbstractModule(ModuleType.Config, main, api), ConfigModule, Listener {
 
@@ -116,42 +118,48 @@ class ConfigModuleImpl(main: Main, api: ApiImpl) : AbstractModule(ModuleType.Con
         loadPlayerStats(uuid, false)
 
         //Messages to online friends
-        val friendJoinMsg = Component.text()
+        val friendJoinMsg = text()
             .append(FriendModule.msgPrefix)
-            .append("${StringFormatter.formatPlayerName(player, main.perms.getHighestRank(player))} §7ist nun §aonline")
+            .append(StringFormatter.formatPlayerName(player, main.perms.getHighestRank(player)))
+            .append(text(" ist nun ", NamedTextColor.GRAY))
+            .append(text("online", NamedTextColor.GREEN))
             .build()
 
-        MessageFormatter.sendMessage(
-            getPlayerConfig(event.player.uniqueId)
-                .server.friends.friends
-                .mapNotNull { main.server.getPlayer(it) },
-            friendJoinMsg
-        )
+        getPlayerConfig(event.player.uniqueId)
+            .server.friends.friends
+            .mapNotNull { main.server.getPlayer(it) }
+            .forEach { it.sendMessage(friendJoinMsg) }
 
         //Messages to joining player
         val numberOfIncomingRequests = getPlayerConfig(uuid).server.friends.incomingRequests.size
         if (numberOfIncomingRequests > 0) {
-            val incomingRequestsMsg = MessageBuilder()
-                .setPrefixes(FriendModule.msgPrefix)
-                .addComponent("§7Du hast §e${numberOfIncomingRequests} §7offene Freundschaftsanfrage${if (numberOfIncomingRequests == 1) "" else "n"}")
+            val incomingRequestsMsg = text()
+                .append(FriendModule.msgPrefix)
+                .append(text("Du hast ", NamedTextColor.GRAY))
+                .append(text(numberOfIncomingRequests, NamedTextColor.YELLOW))
+                .append(text(" offene Freundschaftsanfrage${if (numberOfIncomingRequests == 1) "" else "n"}", NamedTextColor.GRAY))
                 .build()
 
-            MessageFormatter.sendMessage(player, incomingRequestsMsg)
+            player.sendMessage(incomingRequestsMsg)
         }
 
         val onlineFriends = getPlayerConfig(uuid)
             .server.friends.friends
             .mapNotNull { main.server.getPlayer(it) }
         if (onlineFriends.isNotEmpty()) {
-            val onlineFriendsMsg = MessageBuilder()
-                .setPrefixes(FriendModule.msgPrefix)
-                .addComponent("§7Aktuell ${if (onlineFriends.size == 1) "ist" else "sind"} ")
-                .addComponent("§e${onlineFriends.size}")
-                .setHoverEvent(HoverEvent.Action.SHOW_TEXT, *onlineFriends.map { Text(StringFormatter.formatPlayerName(it, main.perms.getHighestRank(it))) }.toTypedArray())
-                .addComponent(" §7deiner Freunde online")
+            val onlineFriendsMsg = text()
+                .append(FriendModule.msgPrefix)
+                .append(text("Aktuell ${if (onlineFriends.size == 1) "ist" else "sind"} ", NamedTextColor.GRAY))
+                .append(text(onlineFriends.size, NamedTextColor.YELLOW)
+                    .hoverEvent(HoverEvent.showText(onlineFriends
+                        .map { StringFormatter.formatPlayerName(it, main.perms.getHighestRank(it)) }
+                        .reduce { a, b -> a.append(newline()).append(b) }
+                    ))
+                )
+                .append(text(" deiner Freunde online", NamedTextColor.GRAY))
                 .build()
 
-            MessageFormatter.sendMessage(player, onlineFriendsMsg)
+            player.sendMessage(onlineFriendsMsg)
         }
 
 
@@ -170,17 +178,17 @@ class ConfigModuleImpl(main: Main, api: ApiImpl) : AbstractModule(ModuleType.Con
 
         val player = event.player
         val uuid = player.uniqueId
-        val friendLeaveMsg = MessageBuilder()
-            .setPrefixes(FriendModule.msgPrefix)
-            .addComponent("${StringFormatter.formatPlayerName(player, main.perms.getHighestRank(player))} §7ist nun §coffline")
+        val friendLeaveMsg = text()
+            .append(FriendModule.msgPrefix)
+            .append(StringFormatter.formatPlayerName(player, main.perms.getHighestRank(player)))
+            .append(text(" ist nun ", NamedTextColor.GRAY))
+            .append(text("offline", NamedTextColor.RED))
             .build()
 
-        MessageFormatter.sendMessage(
             getPlayerConfig(event.player.uniqueId)
                 .server.friends.friends
-                .mapNotNull { main.server.getPlayer(it) },
-            friendLeaveMsg
-        )
+                .mapNotNull { main.server.getPlayer(it) }
+                .forEach { it.sendMessage(friendLeaveMsg) }
 
         unloadPlayerConfig(uuid)
         unloadPlayerStats(uuid)
