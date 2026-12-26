@@ -2,7 +2,6 @@ package de._321productions.pixelgames
 
 import com.comphenix.protocol.ProtocolLibrary
 import com.comphenix.protocol.ProtocolManager
-import com.mojang.brigadier.tree.LiteralCommandNode
 import de._321productions.pixelgames.api.ApiImpl
 import de._321productions.pixelgames.api.ServerSubPlugin
 import de._321productions.pixelgames.command.CommandProvider
@@ -10,7 +9,6 @@ import de._321productions.pixelgames.module.log.LogManager
 import de._321productions.pixelgames.util.config.PluginConfig
 import de._321productions.pixelgames.util.io.PixelFilesystem
 import de._321productions.pixelgames.util.permissions.PermissionHandlerImpl
-import io.papermc.paper.command.brigadier.CommandSourceStack
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents
 import org.bukkit.plugin.java.JavaPlugin
 
