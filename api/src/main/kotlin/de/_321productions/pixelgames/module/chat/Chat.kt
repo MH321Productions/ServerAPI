@@ -1,4 +1,4 @@
-package io.github.mh321productions.serverapi.module.chat
+package de._321productions.pixelgames.module.chat
 
 import org.bukkit.entity.Player
 

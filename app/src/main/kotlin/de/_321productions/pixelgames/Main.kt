@@ -3,7 +3,8 @@ package de._321productions.pixelgames
 import com.comphenix.protocol.ProtocolLibrary
 import com.comphenix.protocol.ProtocolManager
 import de._321productions.pixelgames.api.ApiImpl
-import de._321productions.pixelgames.api.ServerSubPlugin
+import de._321productions.pixelgames.api.ServerSubPluginImpl
+import de._321productions.pixelgames.api.server.ServerSubPlugin
 import de._321productions.pixelgames.command.CommandProvider
 import de._321productions.pixelgames.module.log.LogManager
 import de._321productions.pixelgames.util.config.PluginConfig
@@ -30,7 +31,7 @@ class Main : JavaPlugin() {
         protocol = ProtocolLibrary.getProtocolManager()
 
         //Utility-Klassen starten
-        ServerSubPlugin.init(this)
+        ServerSubPluginImpl.init(this)
         conf = PluginConfig(config)
         filesystem = PixelFilesystem(this)
         logManager = LogManager(this, ServerSubPlugin.instance)

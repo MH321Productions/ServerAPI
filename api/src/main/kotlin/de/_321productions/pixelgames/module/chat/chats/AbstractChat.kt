@@ -1,8 +1,7 @@
-package io.github.mh321productions.serverapi.module.chat.standardchats
+package de._321productions.pixelgames.module.chat.chats
 
-import io.github.mh321productions.serverapi.module.chat.Chat
-import io.github.mh321productions.serverapi.util.message.Message
-import io.github.mh321productions.serverapi.util.message.MessageFormatter.sendMessage
+import de._321productions.pixelgames.module.chat.Chat
+import net.kyori.adventure.text.TextComponent
 import org.bukkit.entity.Player
 import kotlin.experimental.and
 
@@ -34,7 +33,7 @@ abstract class AbstractChat(private val actionFlags: Byte, override val internal
 
     override fun sendMessage(player: Player, message: String) {
         val send = formatMessage(player, message)
-        sendMessage(members, send)
+        members.forEach { it.sendMessage(send) }
     }
 
     override fun toString() = internalName
@@ -45,5 +44,5 @@ abstract class AbstractChat(private val actionFlags: Byte, override val internal
      * @param message Die rohe Nachricht
      * @return Die formatierte Message, die verschickt werden kann
      */
-    protected abstract fun formatMessage(player: Player, message: String): Message
+    protected abstract fun formatMessage(player: Player, message: String): TextComponent
 }

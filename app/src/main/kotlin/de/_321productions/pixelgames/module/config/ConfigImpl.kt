@@ -5,8 +5,9 @@ import com.google.gson.JsonObject
 import com.google.gson.JsonParseException
 import com.google.gson.JsonParser
 import de._321productions.pixelgames.Main
-import de._321productions.pixelgames.api.ServerSubPlugin
+import de._321productions.pixelgames.api.ServerSubPluginImpl
 import de._321productions.pixelgames.api.SubPlugin
+import de._321productions.pixelgames.api.server.ServerSubPlugin
 import de._321productions.pixelgames.module.config.server.ServerConfig
 import java.io.*
 import java.util.*

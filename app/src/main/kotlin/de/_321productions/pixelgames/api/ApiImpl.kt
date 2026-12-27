@@ -9,6 +9,7 @@ import de._321productions.pixelgames.module.friend.FriendModuleImpl
 import de._321productions.pixelgames.module.log.LogModuleImpl
 import de._321productions.pixelgames.module.nick.NickModuleImpl
 import de._321productions.pixelgames.module.realtime.RealtimeModuleImpl
+import de._321productions.pixelgames.module.report.ReportModuleImpl
 import de._321productions.pixelgames.util.collection.CounterSet
 import de._321productions.pixelgames.util.permissions.PermissionHandlerImpl
 import org.bukkit.entity.Player
@@ -36,7 +37,7 @@ class ApiImpl(private val plugin: Main) : ServerAPI {
         //TODO: Module starten
         addModule(LogModuleImpl(plugin, this))
         addModule(ConfigModuleImpl(plugin, this))
-//        addModule(ReportModule(plugin, this))
+        addModule(ReportModuleImpl(plugin, this))
 //        addModule(ChatModule(plugin, this))
         addModule(RealtimeModuleImpl(plugin, this))
 //        addModule(NPCModule(plugin, this))

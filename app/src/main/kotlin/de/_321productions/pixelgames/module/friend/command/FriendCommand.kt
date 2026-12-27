@@ -226,7 +226,7 @@ class FriendCommand(private val main: Main, private val api: ApiImpl, private va
         val friendsPerPage = main.conf.modules.friend.friendsPerPage
         val maxPage = friends.size / friendsPerPage + 1
 
-        if (page !in 1..maxPage) throw CmdErrors.pageRangeError.create(page)
+        if (page !in 1..<maxPage) throw CmdErrors.pageRangeError.create(page)
         if (friends.isEmpty()) {
             player.sendMessage(msg.noFriends)
             return Command.SINGLE_SUCCESS

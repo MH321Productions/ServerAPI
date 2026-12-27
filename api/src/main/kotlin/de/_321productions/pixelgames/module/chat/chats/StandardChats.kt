@@ -1,13 +1,14 @@
-package io.github.mh321productions.serverapi.module.chat.standardchats
+package de._321productions.pixelgames.module.chat.chats
 
-import io.github.mh321productions.serverapi.api.ServerAPI
-import io.github.mh321productions.serverapi.api.SubPlugin
-import io.github.mh321productions.serverapi.module.chat.Chat
-import io.github.mh321productions.serverapi.util.formatting.StringFormatter.formatPlayerName
-import io.github.mh321productions.serverapi.util.message.Message
-import io.github.mh321productions.serverapi.util.message.MessageBuilder
-import io.github.mh321productions.serverapi.util.message.MessagePrefix
-import io.github.mh321productions.serverapi.util.permission.Rank
+import de._321productions.pixelgames.api.ServerAPI
+import de._321productions.pixelgames.api.SubPlugin
+import de._321productions.pixelgames.module.chat.Chat
+import de._321productions.pixelgames.util.formatting.StringFormatter
+import de._321productions.pixelgames.util.message.MessagePrefix
+import de._321productions.pixelgames.util.permissions.Rank
+import net.kyori.adventure.text.Component.text
+import net.kyori.adventure.text.TextComponent
+import net.kyori.adventure.text.format.NamedTextColor
 import org.bukkit.World
 import org.bukkit.entity.Player
 import kotlin.experimental.or
@@ -20,13 +21,13 @@ import kotlin.experimental.or
  */
 abstract class PrefixChat(flags: Byte, name: String, private val prefix: List<MessagePrefix>) : AbstractChat(flags, name) {
 
-    override fun formatMessage(sender: Player, message: String): Message {
-        val builder = MessageBuilder().setPrefixes(prefix)
-        formatAfterPrefix(builder, message, sender)
+    override fun formatMessage(player: Player, message: String): TextComponent {
+        val builder = text().append(prefix)
+        formatAfterPrefix(builder, message, player)
         return builder.build()
     }
 
-    protected abstract fun formatAfterPrefix(builder: MessageBuilder, message: String, sender: Player)
+    protected abstract fun formatAfterPrefix(builder: TextComponent.Builder, message: String, player: Player)
 }
 
 /**
@@ -37,12 +38,12 @@ abstract class StandardChat(flags: Byte, name: String, prefix: List<MessagePrefi
 
     protected val perms = api.permissionHandler
 
-    override fun formatAfterPrefix(builder: MessageBuilder, message: String, sender: Player) {
-        val r: Rank = perms.getHighestRank(sender)
+    override fun formatAfterPrefix(builder: TextComponent.Builder, message: String, player: Player) {
+        val r: Rank = perms.getHighestRank(player)
         builder
-            .addComponent(formatPlayerName(sender, r)) //Spielerrang
-            .addComponent("§8: §f")
-            .addComponent(message)
+            .append(StringFormatter.formatPlayerName(player, r))
+            .append(text(": ", NamedTextColor.DARK_GRAY))
+            .append(text(message))
     }
 }
 

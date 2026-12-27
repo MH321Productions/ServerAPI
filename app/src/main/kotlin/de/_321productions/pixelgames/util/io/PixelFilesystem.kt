@@ -1,8 +1,9 @@
 package de._321productions.pixelgames.util.io
 
 import de._321productions.pixelgames.Main
-import de._321productions.pixelgames.api.ServerSubPlugin
+import de._321productions.pixelgames.api.ServerSubPluginImpl
 import de._321productions.pixelgames.api.SubPlugin
+import de._321productions.pixelgames.api.server.ServerSubPlugin
 import de._321productions.pixelgames.module.ModuleType
 import java.io.File
 

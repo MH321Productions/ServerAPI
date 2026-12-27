@@ -1,9 +1,10 @@
 package de._321productions.pixelgames.api
 
 import de._321productions.pixelgames.Main
+import de._321productions.pixelgames.api.server.ServerSubPlugin
 import de._321productions.pixelgames.module.config.ConfigInfo
-import de._321productions.pixelgames.util.trigger.Trigger
 import de._321productions.pixelgames.module.config.server.ServerConfig
+import de._321productions.pixelgames.util.trigger.Trigger
 import org.bukkit.World
 import org.bukkit.entity.Player
 
@@ -13,24 +14,21 @@ import org.bukkit.entity.Player
  * um z.B. Reportgründe zu spezifizieren)
  * @author 321Productions
  */
-class ServerSubPlugin(plugin: Main) : SubPlugin {
+class ServerSubPluginImpl(plugin: Main) : ServerSubPlugin {
 
     companion object {
-        lateinit var instance: ServerSubPlugin
-            private set
-
         internal fun init(plugin: Main) {
-            instance = ServerSubPlugin(plugin)
+            ServerSubPlugin.instance = ServerSubPluginImpl(plugin)
         }
     }
 
-    override var name: String = "Server"
+    override val name = "Server"
     override val dataFolder = plugin.dataFolder
     override val logger = plugin.logger
     override val configInfo = ConfigInfo("server", ServerConfig::class.java, null)
-    override val startTriggers = listOf<Trigger>()
+    override val startTriggers = emptyList<Trigger>()
 
     override fun isPlayerInGame(player: Player) = true
     override fun getWorldName(world: World) = world.name
-    override fun getPlayersRelativeTo(focus: Player, filter: SubPlugin.PlayerFilter) = focus.world.players.toList()
+    override fun getPlayersRelativeTo(focus: Player, filter: SubPlugin.PlayerFilter) = focus.world.players
 }
